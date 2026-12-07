@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editor de CV — Brío</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7F1E5; --cream-deep:#EFE5D2; --ink:#22291F;
+    --forest:#1F3B2D; --forest-soft:#2E5442; --terra:#C25A3C; --terra-deep:#A84429;
+    --mustard:#E0A336; --line:#D8CBB6; --muted:#6D6A5C; --white:#FDFAF3;
+    --serif:'Instrument Serif',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif; --mono:'DM Mono',monospace;
+    --radius:3px; --ease:cubic-bezier(.22,.68,0,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  button,input,textarea,select{font-family:inherit}
+  button{cursor:pointer;border:none;background:none;color:inherit}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(247,241,229,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1600px;margin:0 auto;padding:0 30px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand img{width:34px;height:34px}
+  .brand .word{font-family:var(--serif);font-size:29px;line-height:1;color:var(--forest);letter-spacing:-.02em}
+  .brand .word i{color:var(--terra);font-style:normal}
+  .nav-links{display:flex;gap:28px;font-size:13.5px;font-weight:500;color:var(--muted)}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--terra)}
+  .nav-links a.on{color:var(--forest);font-weight:600}
+  .nav-user{display:flex;align-items:center;gap:12px}
+  .avatar{width:34px;height:34px;border-radius:50%;background:var(--forest);color:var(--mustard);display:grid;place-items:center;font-family:var(--mono);font-size:12px}
+
+  /* toolbar */
+  .toolbar{background:var(--forest);color:var(--cream)}
+  .tool-in{max-width:1600px;margin:0 auto;padding:13px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .tool-left{display:flex;align-items:center;gap:16px;flex:1;min-width:240px}
+  .tool-left .eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mustard)}
+  #cvTitle{background:transparent;border:none;border-bottom:1px solid rgba(247,241,229,.3);color:var(--cream);font-family:var(--serif);font-size:21px;padding:2px 0;min-width:180px;max-width:340px}
+  #cvTitle:focus{outline:none;border-color:var(--mustard)}
+  .saved{font-family:var(--mono);font-size:10.5px;color:rgba(247,241,229,.6);display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .saved .dot{width:6px;height:6px;border-radius:50%;background:var(--mustard)}
+  .tool-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .seg{display:inline-flex;border:1px solid rgba(247,241,229,.3);border-radius:var(--radius);overflow:hidden}
+  .seg button{font-size:11.5px;font-weight:600;padding:7px 13px;color:rgba(247,241,229,.65)}
+  .seg button.on{background:var(--mustard);color:var(--forest)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:9px 17px;border-radius:var(--radius);transition:transform .2s var(--ease),background .2s}
+  .btn-ghost{border:1px solid rgba(247,241,229,.4);color:var(--cream)}
+  .btn-ghost:hover{background:rgba(247,241,229,.1)}
+  .btn-gold{background:var(--mustard);color:var(--forest)}
+  .btn-gold:hover{background:#efb34a;transform:translateY(-2px)}
+
+  /* editor layout */
+  .editor{max-width:1600px;margin:0 auto;padding:26px 30px 80px;display:grid;grid-template-columns:minmax(380px,1fr) minmax(420px,1fr);gap:30px;align-items:start}
+  .panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
+  .panel-head{padding:20px 26px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+  .panel-head h2{font-family:var(--serif);font-size:26px;font-weight:400;color:var(--forest)}
+  .panel-head .hint{font-family:var(--mono);font-size:10px;color:var(--muted)}
+
+  /* form */
+  .form-body{padding:8px 26px 26px;max-height:calc(100vh - 210px);overflow-y:auto}
+  .form-body::-webkit-scrollbar{width:7px}
+  .form-body::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+  .sec{border-bottom:1px solid var(--line)}
+  .sec:last-child{border:none}
+  .sec-title{width:100%;display:flex;align-items:center;justify-content:space-between;padding:17px 0;text-align:left}
+  .sec-title .l{display:flex;align-items:center;gap:12px}
+  .sec-title .n{font-family:var(--serif);font-size:21px;color:var(--terra);width:22px}
+  .sec-title h3{font-family:var(--serif);font-size:21px;font-weight:400;color:var(--forest)}
+  .sec-title .pm{font-family:var(--mono);font-size:17px;color:var(--muted);transition:transform .25s var(--ease)}
+  .sec.open .sec-title .pm{transform:rotate(45deg)}
+  .sec-content{display:none;padding-bottom:22px}
+  .sec.open .sec-content{display:block}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fld{margin-bottom:13px}
+  .fld label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .fld input,.fld textarea,.fld select{width:100%;background:var(--cream);border:1px solid var(--line);border-radius:2px;padding:9px 12px;font-size:13.5px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+  .fld input:focus,.fld textarea:focus,.fld select:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 2px rgba(31,59,45,.07)}
+  .fld textarea{resize:vertical;min-height:62px;line-height:1.6}
+  .entry{border:1px solid var(--line);border-radius:2px;padding:14px;margin-bottom:12px;background:var(--cream);position:relative}
+  .entry-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .entry-head b{font-family:var(--mono);font-size:10px;color:var(--terra);text-transform:uppercase;letter-spacing:.06em}
+  .del{font-family:var(--mono);font-size:10px;color:var(--muted);border-bottom:1px solid var(--line)}
+  .del:hover{color:var(--terra);border-color:var(--terra)}
+  .add{width:100%;font-family:var(--mono);font-size:11px;color:var(--forest);border:1px dashed var(--line);padding:10px;border-radius:2px;transition:all .2s}
+  .add:hover{border-color:var(--forest);background:var(--cream)}
+  .tip{font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.6;background:var(--cream);padding:10px 12px;border-left:2px solid var(--mustard);margin-bottom:14px}
+
+  /* preview side */
+  .preview-wrap{position:sticky;top:92px}
+  .preview-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--cream-deep);border:1px solid var(--line);border-bottom:none;border-radius:var(--radius) var(--radius) 0 0}
+  .preview-bar span{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .preview-bar .ats-ok{color:var(--forest-soft);display:flex;align-items:center;gap:6px}
+  .paper-scroll{background:#E4DAC6;border:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius);padding:26px;max-height:calc(100vh - 210px);overflow-y:auto}
+  .paper-scroll::-webkit-scrollbar{width:7px}
+  .paper-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+  .paper{background:#fff;width:100%;min-height:820px;margin:0 auto;padding:52px 56px;box-shadow:0 8px 30px rgba(0,0,0,.1);color:#1a1a1a;font-family:var(--sans);font-size:11.5px;line-height:1.55}
+  .cv-name{font-family:var(--serif);font-size:38px;line-height:1;color:#1a1a1a;margin-bottom:6px}
+  .cv-contact{font-family:var(--mono);font-size:9px;color:#444;line-height:1.7;margin-bottom:22px;word-break:break-word}
+  .cv-sec{margin-bottom:19px}
+  .cv-sec h4{font-family:var(--sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#1a1a1a;border-bottom:1.5px solid #222;padding-bottom:4px;margin-bottom:10px}
+  .cv-item{margin-bottom:12px}
+  .cv-item:last-child{margin-bottom:0}
+  .cv-row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .cv-role{font-weight:700;font-size:12px}
+  .cv-date{font-family:var(--mono);font-size:9px;color:#555;white-space:nowrap}
+  .cv-org{font-style:italic;font-size:10.5px;color:#444;margin-top:1px}
+  .cv-bullets{margin:5px 0 0 15px;padding:0}
+  .cv-bullets li{margin-bottom:2px;font-size:11px}
+  .cv-tags{display:flex;flex-wrap:wrap;gap:5px}
+  .cv-tags span{font-size:10px;background:#f0f0f0;padding:2px 7px;border-radius:2px}
+  .cv-empty{color:#999;font-style:italic}
+  .cv-lang{font-size:10.5px}
+
+  /* mobile tabs */
+  .mtabs{display:none}
+
+  @media(max-width:1080px){
+    .editor{grid-template-columns:1fr;padding:20px}
+    .preview-wrap{position:static}
+    .form-body,.paper-scroll{max-height:none}
+    .nav-links{display:none}
+  }
+  @media(max-width:600px){
+    .tool-in{padding:12px 18px}
+    .tool-left{flex-wrap:wrap}
+    .editor{padding:14px}
+    .paper{padding:32px 26px}
+    .grid2{grid-template-columns:1fr}
+    .mtabs{display:flex;position:sticky;top:66px;z-index:40;background:var(--cream-deep);border-bottom:1px solid var(--line)}
+    .mtabs button{flex:1;padding:12px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+    .mtabs button.on{color:var(--forest);font-weight:600;border-bottom:2px solid var(--terra);background:var(--cream)}
+    .editor.hide-form .form-panel,.editor:not(.hide-form) .preview-panel{display:none}
+  }
+
+  /* print: only the paper */
+  @media print{
+    @page{size:A4;margin:0}
+    body{background:#fff}
+    header.nav,.toolbar,.mtabs,.form-panel,.preview-bar,.no-print{display:none!important}
+    .editor{display:block;padding:0;max-width:none}
+    .preview-panel,.preview-wrap,.paper-scroll{display:block;position:static;border:none;background:#fff;padding:0;max-height:none;overflow:visible}
+    .paper{box-shadow:none;width:100%;min-height:auto;padding:40px 44px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="Brio-Landing.html"><img src="assets/brio-logo.svg" alt=""><span class="word">br<span class="i">í</span>o</span></a>
+    <nav class="nav-links">
+      <a href="Brio-Dashboard.html">Mi espacio</a>
+      <a href="Brio-Editor.html" class="on">Mi CV</a>
+      <a href="Brio-CoverLetter.html">Carta</a>
+      <a href="Brio-Templates.html">Plantillas</a>
+    </nav>
+    <div class="nav-user"><span class="saved" style="color:var(--muted)">Guardado local</span><div class="avatar">MG</div></div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="tool-in">
+    <div class="tool-left">
+      <span class="eyebrow">Editando</span>
+      <input id="cvTitle" value="Mi CV — Customer Success" aria-label="Nombre del CV">
+      <span class="saved"><span class="dot"></span><span id="saveStatus">Guardado</span></span>
+    </div>
+    <div class="tool-right">
+      <div class="seg" id="langSeg">
+        <button class="on" data-lang="es">ES</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <button class="btn btn-ghost" id="resetBtn">Empezar de cero</button>
+      <button class="btn btn-gold" id="printBtn">↓ Descargar PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="mtabs" id="mtabs">
+  <button class="on" data-tab="form">✎ Editar</button>
+  <button data-tab="preview">◧ Vista previa</button>
+</div>
+
+<div class="editor" id="editor">
+
+  <!-- FORM -->
+  <section class="panel form-panel">
+    <div class="panel-head"><h2>Tu contenido</h2><span class="hint">Todo se guarda solo</span></div>
+    <div class="form-body" id="formBody"></div>
+  </section>
+
+  <!-- PREVIEW -->
+  <section class="panel preview-panel">
+    <div class="preview-wrap">
+      <div class="preview-bar">
+        <span>Vista previa en vivo</span>
+        <span class="ats-ok">✓ Formato ATS-friendly</span>
+      </div>
+      <div class="paper-scroll"><div class="paper" id="paper"></div></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var KEY='brio_cv_v1';
+  var lang='es';
+  var L={
+    es:{personal:'Datos personales',name:'Nombre completo',email:'Correo',phone:'Teléfono',city:'Ciudad / Estado',links:'Enlaces (LinkedIn, GitHub…)',
+        exp:'Experiencia',role:'Puesto',org:'Empresa',dates:'Fechas (ej. 2021–2025)',bullets:'Logros (uno por línea)',addExp:'+ Añadir experiencia',
+        edu:'Educación',degree:'Título / Carrera',school:'Institución',eduDates:'Fechas',addEdu:'+ Añadir estudio',
+        skills:'Habilidades',skillsHint:'Separa con comas. Escribe las palabras que salen en el anuncio.',skillList:'Habilidades',
+        langs:'Idiomas',langName:'Idioma',level:'Nivel (ej. Nativo, C1, B2)',addLang:'+ Añadir idioma',
+        empty:'Tu nombre aparecerá aquí',summary:'Sobre mí',summaryHint:'Dos líneas. Qué haces y qué buscas.'},
+    en:{personal:'Personal details',name:'Full name',email:'Email',phone:'Phone',city:'City / State',links:'Links (LinkedIn, GitHub…)',
+        exp:'Experience',role:'Job title',org:'Company',dates:'Dates (e.g. 2021–2025)',bullets:'Achievements (one per line)',addExp:'+ Add experience',
+        edu:'Education',degree:'Degree / Field',school:'School',eduDates:'Dates',addEdu:'+ Add education',
+        skills:'Skills',skillsHint:'Separate with commas. Use the words from the job posting.',skillList:'Skills',
+        langs:'Languages',langName:'Language',level:'Level (e.g. Native, C1, B2)',addLang:'+ Add language',
+        empty:'Your name will appear here',summary:'About me',summaryHint:'Two lines. What you do and what you want.'}
+  };
+
+  function blank(){
+    return {
+      title:'Mi CV — Customer Success',
+      personal:{name:'María González',email:'maria.gonzalez@email.com',phone:'(512) 555-0142',city:'Austin, TX',links:'linkedin.com/in/mariagonzalez',summary:'Especialista en atención al cliente con 4 años de experiencia. Busco un puesto de Customer Success donde usar mi español e inglés.'},
+      experience:[
+        {role:'Encargada de atención al cliente',org:'Telecom del Sur',dates:'2021 – 2025',bullets:'Atendí más de 40 casos diarios en inglés y español\nResolví conflictos con un 96 % de satisfacción\nAyudé a 120 clientes nuevos en su incorporación'},
+        {role:'Asistente administrativa',org:'Oficina Central',dates:'2019 – 2021',bullets:'Gestioné agenda y correspondencia\nApoyé en la formación de personal nuevo'}
+      ],
+      education:[{degree:'Licenciatura en Comunicación',school:'Universidad Nacional Autónoma',dates:'2015 – 2019'}],
+      skills:['Atención al cliente','Resolución de conflictos','Bilingüe español/inglés','CRM','Microsoft Excel','Comunicación'],
+      languages:[{name:'Español',level:'Nativo'},{name:'Inglés',level:'C1 — Avanzado'}]
+    };
+  }
+  var data=load();
+  function load(){try{var s=localStorage.getItem(KEY);return s?JSON.parse(s):blank()}catch(e){return blank()}}
+  function save(){localStorage.setItem(KEY,JSON.stringify(data));var st=$('saveStatus');st.textContent='Guardado';setTimeout(function(){},600)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function split(s){return String(s||'').split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+  function uid(){return Math.random().toString(36).slice(2,9)}
+
+  // ---- FORM ----
+  function input(label,obj,key,ph,area){
+    var v=esc(obj[key]||'');
+    return '<div class="fld"><label>'+label+'</label>'+
+      (area?'<textarea data-obj="'+key+'" placeholder="'+esc(ph||'')+'">'+v+'</textarea>'
+           :'<input data-obj="'+key+'" value="'+v+'" placeholder="'+esc(ph||'')+'">')+'</div>';
+  }
+  function renderForm(){
+    var t=L[lang],h='';
+    h+='<div class="sec open"><button class="sec-title"><span class="l"><span class="n">01</span><h3>'+t.personal+'</h3></span><span class="pm">+</span></button><div class="sec-content">'+
+       '<div class="tip">'+t.summaryHint+'</div>'+
+       '<div class="grid2">'+input(t.name,data.personal,'name')+input(t.email,data.personal,'email')+'</div>'+
+       '<div class="grid2">'+input(t.phone,data.personal,'phone')+input(t.city,data.personal,'city')+'</div>'+
+       input(t.links,data.personal,'links')+
+       input(t.summary,data.personal,'summary','',true)+'</div></div>';
+
+    h+='<div class="sec"><button class="sec-title"><span class="l"><span class="n">02</span><h3>'+t.exp+'</h3></span><span class="pm">+</span></button><div class="sec-content">';
+    data.experience.forEach(function(e,i){
+      h+='<div class="entry"><div class="entry-head"><b>'+t.exp+' '+(i+1)+'</b><button class="del" data-del="exp" data-i="'+i+'">✕ Quitar</button></div>'+
+         '<div class="grid2">'+input(t.role,e,'role')+input(t.org,e,'org')+'</div>'+
+         input(t.dates,e,'dates')+input(t.bullets,e,'bullets','',true)+'</div>';
+    });
+    h+='<button class="add" data-add="exp">'+t.addExp+'</button></div></div>';
+
+    h+='<div class="sec"><button class="sec-title"><span class="l"><span class="n">03</span><h3>'+t.edu+'</h3></span><span class="pm">+</span></button><div class="sec-content">';
+    data.education.forEach(function(e,i){
+      h+='<div class="entry"><div class="entry-head"><b>'+t.edu+' '+(i+1)+'</b><button class="del" data-del="edu" data-i="'+i+'">✕ Quitar</button></div>'+
+         '<div class="grid2">'+input(t.degree,e,'degree')+input(t.school,e,'school')+'</div>'+input(t.eduDates,e,'dates')+'</div>';
+    });
+    h+='<button class="add" data-add="edu">'+t.addEdu+'</button></div></div>';
+
+    h+='<div class="sec"><button class="sec-title"><span class="l"><span class="n">04</span><h3>'+t.skills+'</h3></span><span class="pm">+</span></button><div class="sec-content">'+
+       '<div class="tip">'+t.skillsHint+'</div>'+input(t.skillList,{list:data.skills.join(', ')},'list','',true)+'</div></div>';
+
+    h+='<div class="sec"><button class="sec-title"><span class="l"><span class="n">05</span><h3>'+t.langs+'</h3></span><span class="pm">+</span></button><div class="sec-content">';
+    data.languages.forEach(function(e,i){
+      h+='<div class="entry"><div class="entry-head"><b>'+t.langName+' '+(i+1)+'</b><button class="del" data-del="lang" data-i="'+i+'">✕ Quitar</button></div>'+
+         '<div class="grid2">'+input(t.langName,e,'name')+input(t.level,e,'level')+'</div></div>';
+    });
+    h+='<button class="add" data-add="lang">'+t.addLang+'</button></div></div>';
+
+    $('formBody').innerHTML=h;
+  }
+
+  // ---- PREVIEW ----
+  function renderPreview(){
+    var p=data.personal,h='';
+    h+='<div class="cv-name">'+esc(p.name||L[lang].empty)+'</div>';
+    var contact=[p.email,p.phone,p.city,p.links].filter(Boolean).map(esc).join('  ·  ');
+    h+='<div class="cv-contact">'+contact+'</div>';
+    if(p.summary)h+='<div class="cv-sec"><h4>'+L[lang].summary+'</h4><div>'+esc(p.summary)+'</div></div>';
+    if(data.experience.length){
+      h+='<div class="cv-sec"><h4>'+L[lang].exp+'</h4>';
+      data.experience.forEach(function(e){
+        h+='<div class="cv-item"><div class="cv-row"><span class="cv-role">'+esc(e.role)+'</span>'+(e.dates?'<span class="cv-date">'+esc(e.dates)+'</span>':'')+'</div>';
+        if(e.org)h+='<div class="cv-org">'+esc(e.org)+'</div>';
+        var bl=split(e.bullets);
+        if(bl.length){h+='<ul class="cv-bullets">';bl.forEach(function(b){h+='<li>'+esc(b)+'</li>'});h+='</ul>'}
+        h+='</div>';
+      });
+      h+='</div>';
+    }
+    if(data.education.length){
+      h+='<div class="cv-sec"><h4>'+L[lang].edu+'</h4>';
+      data.education.forEach(function(e){
+        h+='<div class="cv-item"><div class="cv-row"><span class="cv-role">'+esc(e.degree)+'</span>'+(e.dates?'<span class="cv-date">'+esc(e.dates)+'</span>':'')+'</div>';
+        if(e.school)h+='<div class="cv-org">'+esc(e.school)+'</div>';h+='</div>';
+      });h+='</div>';
+    }
+    if(data.skills.length){
+      h+='<div class="cv-sec"><h4>'+L[lang].skillList+'</h4><div class="cv-tags">';
+      data.skills.forEach(function(s){h+='<span>'+esc(s)+'</span>'});h+='</div></div>';
+    }
+    if(data.languages.length){
+      h+='<div class="cv-sec"><h4>'+L[lang].langs+'</h4>';
+      data.languages.forEach(function(l){h+='<div class="cv-lang"><b>'+esc(l.name)+'</b> — '+esc(l.level)+'</div>'});h+='</div>';
+    }
+    $('paper').innerHTML=h;
+  }
+
+  function renderAll(){renderForm();renderPreview();$('cvTitle').value=data.title||'';save()}
+
+  // ---- EVENTS (delegated) ----
+  $('formBody').addEventListener('input',function(e){
+    var el=e.target,obj=el.getAttribute('data-obj');if(!obj)return;
+    // find context
+    var entry=el.closest('.entry');var sec=el.closest('.sec');
+    if(entry){
+      var del=entry.querySelector('[data-del]');var type=del.getAttribute('data-del');var i=+del.getAttribute('data-i');
+      data[type][i][obj]=el.value;
+    }else if(obj==='list'){
+      data.skills=el.value.split(',').map(function(s){return s.trim()}).filter(Boolean);
+      renderPreview();
+    }else{
+      data.personal[obj]=el.value;
+    }
+    $('saveStatus').textContent='Guardando…';
+    renderPreview();
+    clearTimeout(window._st);window._st=setTimeout(save,400);
+  });
+  $('formBody').addEventListener('click',function(e){
+    var t=e.target;
+    if(t.classList.contains('sec-title')){t.closest('.sec').classList.toggle('open');return}
+    if(t.hasAttribute('data-add')){
+      var k=t.getAttribute('data-add');
+      if(k==='exp')data.experience.push({role:'',org:'',dates:'',bullets:''});
+      if(k==='edu')data.education.push({degree:'',school:'',dates:''});
+      if(k==='lang')data.languages.push({name:'',level:''});
+      renderForm();save();return;
+    }
+    if(t.hasAttribute('data-del')){
+      var k=t.getAttribute('data-del'),i=+t.getAttribute('data-i');data[k].splice(i,1);renderForm();renderPreview();save();return;
+    }
+  });
+  $('cvTitle').addEventListener('input',function(){data.title=this.value;$('saveStatus').textContent='Guardando…';clearTimeout(window._st);window._st=setTimeout(save,400)});
+
+  $('langSeg').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+    $('langSeg').querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');lang=b.getAttribute('data-lang');renderAll();
+  })});
+  $('printBtn').addEventListener('click',function(){window.print()});
+  $('resetBtn').addEventListener('click',function(){if(confirm('¿Borrar todo y empezar de cero?')){data=blank();renderAll()}});
+
+  // mobile tabs
+  var editor=$('editor');
+  $('mtabs').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+    $('mtabs').querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    editor.classList.toggle('hide-form',b.getAttribute('data-tab')==='preview');
+  })});
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

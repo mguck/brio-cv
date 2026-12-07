@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entra a Brío — Tus versiones, en un solo lugar</title>
+<meta name="description" content="Guarda tu CV base, vuelve a tus versiones y sigue donde lo dejaste. Tu cuenta de Brío.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7F1E5; --cream-deep:#EFE5D2; --ink:#22291F;
+    --forest:#1F3B2D; --forest-soft:#2E5442; --terra:#C25A3C; --terra-deep:#A84429;
+    --mustard:#E0A336; --line:#D8CBB6; --muted:#6D6A5C; --white:#FDFAF3;
+    --serif:'Instrument Serif',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif; --mono:'DM Mono',monospace;
+    --radius:3px; --ease:cubic-bezier(.22,.68,0,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--mustard);color:var(--ink)}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button,input{font-family:inherit}
+  button{cursor:pointer;border:none;background:none;color:inherit}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+
+  /* Brand side */
+  .brand{background:var(--forest);color:var(--cream);padding:48px 56px 44px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .brand::before{content:"";position:absolute;width:480px;height:480px;border:1px solid rgba(247,241,229,.1);border-radius:50%;top:-230px;right:-180px}
+  .brand::after{content:"";position:absolute;width:320px;height:320px;border:1px solid rgba(247,241,229,.08);border-radius:50%;bottom:-200px;left:-120px}
+  .brand-top{position:relative;display:flex;align-items:center;justify-content:space-between;z-index:2}
+  .logo{font-family:var(--serif);font-size:38px;line-height:1;letter-spacing:-.02em;color:var(--cream);display:inline-flex;align-items:center;gap:11px}
+  .logo img{width:33px;height:33px;flex:none}
+  .logo .i-accent{color:var(--terra)}
+  .logo .mark{font-family:var(--sans);font-size:10px;vertical-align:top;color:var(--terra);margin-left:2px}
+  .brand .back{font-family:var(--mono);font-size:11px;color:rgba(247,241,229,.6);border-bottom:1px solid rgba(247,241,229,.3);padding-bottom:2px;transition:color .2s}
+  .brand .back:hover{color:var(--mustard)}
+  .brand-body{position:relative;z-index:2;margin:auto 0;padding:60px 0 40px;max-width:460px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mustard);display:flex;align-items:center;gap:12px;margin-bottom:24px}
+  .eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+  .brand h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,5vw,68px);line-height:1.02;letter-spacing:-.02em}
+  .brand h1 em{font-style:italic;color:var(--mustard)}
+  .brand p{font-size:17px;line-height:1.7;color:rgba(247,241,229,.76);margin-top:22px;max-width:400px}
+  .brand-art{margin-top:40px;position:relative;max-width:360px}
+  .brand-art .frame{border:1px solid rgba(224,163,54,.6);border-radius:var(--radius);overflow:hidden;aspect-ratio:16/10;background:var(--forest-soft)}
+  .brand-art img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
+  .brand-art .sticker{position:absolute;bottom:-10px;left:-14px;background:var(--mustard);color:var(--forest);font-family:var(--mono);font-size:10px;letter-spacing:.03em;padding:9px 14px;transform:rotate(-2deg)}
+  .brand-foot{position:relative;z-index:2;font-family:var(--mono);font-size:10.5px;color:rgba(247,241,229,.45);letter-spacing:.02em}
+
+  /* Form side */
+  .panel{padding:48px 56px;display:flex;flex-direction:column;justify-content:center;position:relative}
+  .panel-inner{max-width:420px;width:100%;margin:0 auto}
+  .tabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:38px}
+  .tabs button{font-size:15px;font-weight:600;color:var(--muted);padding:0 4px 14px;margin-right:34px;position:relative;transition:color .2s}
+  .tabs button.on{color:var(--forest)}
+  .tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--terra)}
+  .panel .eyebrow{color:var(--terra);margin-bottom:18px}
+  .panel h2{font-family:var(--serif);font-size:clamp(38px,4vw,50px);font-weight:400;line-height:1.05;color:var(--forest);margin-bottom:14px}
+  .panel .sub{font-size:15px;color:var(--muted);line-height:1.6;margin-bottom:30px}
+
+  .google{
+    width:100%;display:flex;align-items:center;justify-content:center;gap:12px;
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 20px;font-size:14.5px;font-weight:600;color:var(--forest);
+    transition:border-color .2s,background .2s,transform .25s var(--ease);
+  }
+  .google:hover{border-color:var(--forest);background:#fff;transform:translateY(-2px)}
+  .google svg{width:19px;height:19px;flex:none}
+  .divider{display:flex;align-items:center;gap:16px;margin:24px 0;color:var(--muted);font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .fld{margin-bottom:18px}
+  .fld label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .pw-head{display:flex;justify-content:space-between;align-items:baseline}
+  .pw-head a{font-family:var(--sans);font-size:12px;text-transform:none;letter-spacing:0;color:var(--terra-deep);border-bottom:1px solid var(--terra);padding-bottom:1px;transition:color .2s}
+  .pw-head a:hover{color:var(--forest)}
+  .input-wrap{position:relative}
+  .fld input{
+    width:100%;background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px;font-size:14.5px;color:var(--ink);transition:border-color .2s,box-shadow .2s;
+  }
+  .fld input:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(31,59,45,.08)}
+  .fld input::placeholder{color:#A39D8C}
+  #pw{padding-right:52px}
+  .eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:10.5px;color:var(--muted);transition:color .2s}
+  .eye:hover{color:var(--terra)}
+
+  .submit{
+    width:100%;background:var(--terra);color:var(--white);border:1px solid var(--terra);
+    border-radius:var(--radius);padding:15px 20px;font-size:15px;font-weight:600;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    transition:background .25s,transform .25s var(--ease),box-shadow .25s;margin-top:6px;
+  }
+  .submit:hover{background:var(--terra-deep);transform:translateY(-2px);box-shadow:0 8px 18px rgba(168,68,41,.2)}
+  .submit .ar{transition:transform .25s var(--ease)}
+  .submit:hover .ar{transform:translateX(4px)}
+
+  .switch{text-align:center;font-size:13.5px;color:var(--muted);margin-top:24px}
+  .switch a{color:var(--terra-deep);font-weight:600;border-bottom:1px solid var(--terra);padding-bottom:2px;transition:color .2s}
+  .switch a:hover{color:var(--forest)}
+  .terms{font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--muted);text-align:center;margin-top:30px}
+  .success{display:none;background:var(--forest);color:var(--cream);border-radius:var(--radius);padding:18px 20px;margin-top:22px;font-size:14px;line-height:1.6}
+  .success.show{display:block;animation:rise .4s var(--ease)}
+  .success b{color:var(--mustard)}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  @media(max-width:900px){
+    .split{grid-template-columns:1fr}
+    .brand{padding:34px 28px 30px}
+    .brand-body{padding:36px 0 30px}
+    .brand h1{font-size:44px}
+    .brand-art{display:none}
+    .panel{padding:40px 28px 56px;justify-content:flex-start}
+    .panel-inner{max-width:460px}
+  }
+  @media(max-width:480px){
+    .brand,.panel{padding:28px 20px}
+    .tabs button{margin-right:24px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="split">
+
+  <aside class="brand">
+    <div class="brand-top">
+      <a class="logo" href="Brio-Landing.html"><img src="assets/brio-logo-light.svg" alt="Brío">br<span class="i-accent">í</span>o<span class="mark">®</span></a>
+      <a class="back" href="Brio-Landing.html">← Volver al inicio</a>
+    </div>
+    <div class="brand-body">
+      <div class="eyebrow">Tu rincón</div>
+      <h1>Tu CV base.<br>Tus versiones.<br><em>Sin vueltas.</em></h1>
+      <p>Guarda lo que ya contaste bien y vuelve cuando salga la próxima oferta. No empiezas de cero cada vez.</p>
+      <div class="brand-art">
+        <div class="frame"><img src="assets/brio-hero.svg" alt="Ilustración original: mujer trabajando en su currículum"></div>
+        <span class="sticker">Tu historia, ya contada</span>
+      </div>
+    </div>
+    <div class="brand-foot">Hecho para hispanohablantes que buscan trabajo en EE. UU.</div>
+  </aside>
+
+  <section class="panel">
+    <div class="panel-inner">
+      <div class="tabs">
+        <button class="on" id="tabLogin">Entrar</button>
+        <button id="tabSignup">Crear cuenta</button>
+      </div>
+
+      <div class="eyebrow" id="modeEyebrow">Qué bueno verte</div>
+      <h2 id="modeTitle">Vuelve a lo que dejaste.</h2>
+      <p class="sub" id="modeSub">Tu CV y tus cartas te esperan donde los dejaste.</p>
+
+      <button class="google" id="googleBtn">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.94 23.94 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        Continuar con Google
+      </button>
+
+      <div class="divider">o con tu correo</div>
+
+      <div class="fld">
+        <label for="email">Correo electrónico</label>
+        <div class="input-wrap"><input type="email" id="email" placeholder="tu@correo.com" autocomplete="email"></div>
+      </div>
+      <div class="fld">
+        <div class="pw-head"><label for="pw">Contraseña</label><a href="#" id="forgot">¿La olvidaste?</a></div>
+        <div class="input-wrap"><input type="password" id="pw" placeholder="Al menos 8 caracteres" autocomplete="current-password"><button class="eye" id="eye" aria-label="Mostrar contraseña">VER</button></div>
+      </div>
+
+      <button class="submit" id="submitBtn"><span id="submitText">Entrar</span> <span class="ar">→</span></button>
+      <div class="success" id="success"></div>
+
+      <p class="switch" id="switchLine">¿No tienes cuenta? <a href="#" id="switchLink">Crea una gratis</a></p>
+      <p class="terms">Al continuar aceptas los Términos y la Política de privacidad.<br>No guardamos tu CV más de siete días sin tu permiso.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var mode='login';
+  var COPY={
+    login:{eyebrow:'Qué bueno verte',title:'Vuelve a lo que dejaste.',sub:'Tu CV y tus cartas te esperan donde los dejaste.',btn:'Entrar',sw:'¿No tienes cuenta?',swLink:'Crea una gratis',ph:'Al menos 8 caracteres'},
+    signup:{eyebrow:'Empieza aquí',title:'Guarda tu historia.',sub:'Una cuenta y todas tus versiones. Gratis para empezar.',btn:'Crear cuenta',sw:'¿Ya tienes cuenta?',swLink:'Entra aquí',ph:'Al menos 8 caracteres'}
+  };
+  function setMode(m){
+    mode=m;var c=COPY[m];
+    $('tabLogin').classList.toggle('on',m==='login');
+    $('tabSignup').classList.toggle('on',m==='signup');
+    $('modeEyebrow').textContent=c.eyebrow;
+    $('modeTitle').textContent=c.title;
+    $('modeSub').textContent=c.sub;
+    $('submitText').textContent=c.btn;
+    $('switchLine').firstChild.nodeValue=c.sw+' ';
+    $('switchLink').textContent=c.swLink;
+    $('pw').placeholder=c.ph;
+    $('success').classList.remove('show');
+  }
+  $('tabLogin').addEventListener('click',function(){setMode('login')});
+  $('tabSignup').addEventListener('click',function(){setMode('signup')});
+  $('switchLink').addEventListener('click',function(e){e.preventDefault();setMode(mode==='login'?'signup':'login')});
+
+  $('eye').addEventListener('click',function(){
+    var p=$('pw');var show=p.type==='password';
+    p.type=show?'text':'password';this.textContent=show?'OCULTAR':'VER';
+  });
+
+  $('forgot').addEventListener('click',function(e){
+    e.preventDefault();
+    $('success').innerHTML='<b>Revisa tu correo.</b> Si la dirección está registrada, te mandamos un enlace para cambiar la contraseña.';
+    $('success').classList.add('show');
+  });
+
+  $('googleBtn').addEventListener('click',function(){
+    $('success').innerHTML='<b>Google.</b> Aquí iría el acceso con un clic — conectamos esta parte cuando esté listo el dominio.';
+    $('success').classList.add('show');
+  });
+
+  $('submitBtn').addEventListener('click',function(){
+    var email=$('email').value.trim(),pw=$('pw').value;
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('email').focus();$('email').style.borderColor='var(--terra)';setTimeout(function(){$('email').style.borderColor=''},900);return}
+    if(pw.length<8){$('pw').focus();$('pw').style.borderColor='var(--terra)';setTimeout(function(){$('pw').style.borderColor=''},900);return}
+    $('success').innerHTML=mode==='login'
+      ? '<b>Listo.</b> Te llevamos a tu CV base para que sigas donde lo dejaste.'
+      : '<b>Bienvenido.</b> Tu cuenta está creada. Ya puedes guardar tu primer CV.';
+    $('success').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

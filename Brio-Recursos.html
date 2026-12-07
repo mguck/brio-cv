@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consejos para buscar trabajo | Brío</title>
+<meta name="description" content="Guías prácticas para hispanos que buscan trabajo en EE.UU.: CV en inglés, ATS, cartas de presentación, entrevistas y sueldos. Sin relleno, con ejemplos reales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7F1E5;--cream-deep:#EFE5D2;--ink:#22291F;--forest:#1F3B2D;
+    --forest-soft:#2E5442;--terra:#C25A3C;--terra-deep:#A84429;--mustard:#E0A336;
+    --line:#D8CBB6;--muted:#6D6A5C;--white:#FDFAF3;
+    --serif:'Instrument Serif',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;
+    --mono:'DM Mono',monospace;--wrap:1180px;--radius:3px;
+    --ease:cubic-bezier(.22,.68,0,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-wrap:pretty;overflow-x:hidden}
+  ::selection{background:var(--mustard);color:var(--ink)}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;gap:12px}
+  .eyebrow::before{content:"";width:22px;height:1px;background:currentColor;display:inline-block}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:100;background:rgba(247,241,229,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--wrap);margin:0 auto;padding:0 32px;height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .logo{font-family:var(--serif);font-size:32px;line-height:1;letter-spacing:-.02em;color:var(--forest);display:inline-flex;align-items:center;gap:10px}
+  .logo img,.logo svg{width:30px;height:30px;flex:none}
+  .logo .i-accent{color:var(--terra)}
+  .nav-links{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:500}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--terra)}
+  .nav-cta{background:var(--forest);color:var(--cream);padding:10px 20px;border-radius:var(--radius);font-size:13.5px;font-weight:600;transition:transform .2s,background .2s;display:inline-flex;align-items:center;gap:8px}
+  .nav-cta:hover{background:var(--forest-soft);transform:translateY(-1px)}
+  .menu-btn{display:none;font-size:24px;line-height:1}
+
+  /* hero */
+  .hero{padding:76px 0 54px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,6.2vw,84px);line-height:.98;letter-spacing:-.02em;margin:20px 0 24px}
+  .hero h1 em{color:var(--terra);font-style:italic}
+  .hero .lede{font-size:19px;max-width:560px;color:#3a4034;line-height:1.7}
+  .hero .lede b{color:var(--forest);font-weight:600}
+  .hero-art{position:relative}
+  .hero-art .frame{background:var(--cream-deep);border:1px solid var(--line);padding:26px;border-radius:var(--radius);position:relative;transform:rotate(2deg)}
+  .hero-art svg{width:100%;height:auto;display:block}
+  .hero-art .sticker{position:absolute;bottom:-18px;left:-22px;background:var(--mustard);color:var(--ink);font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:11px 15px;transform:rotate(-4deg);border-radius:2px;box-shadow:3px 3px 0 rgba(34,41,31,.12)}
+
+  /* stat strip */
+  .strip{background:var(--forest);color:var(--cream)}
+  .strip-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}
+  .strip-inner .lead{font-family:var(--serif);font-size:24px;color:var(--cream);max-width:320px;line-height:1.15}
+  .strip-inner .lead span{color:var(--mustard);font-style:italic}
+  .strip-stats{display:flex;gap:44px;flex-wrap:wrap}
+  .strip-stat b{font-family:var(--serif);font-size:34px;color:var(--mustard);display:block;line-height:1}
+  .strip-stat span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(247,241,229,.7)}
+
+  /* section head */
+  .sec{padding:82px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+  .sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.5vw,58px);line-height:1;letter-spacing:-.01em;margin-top:16px}
+  .sec-head h2 em{color:var(--terra);font-style:italic}
+  .sec-head .note{max-width:340px;font-size:14.5px;color:var(--muted);line-height:1.6}
+
+  /* filters */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+  .filter{font-family:var(--mono);font-size:12px;letter-spacing:.03em;padding:9px 16px;border:1px solid var(--line);border-radius:100px;color:var(--muted);transition:all .2s}
+  .filter:hover{border-color:var(--forest);color:var(--forest)}
+  .filter.on{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+
+  /* articles */
+  .articles{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .art{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:28px 30px 26px;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;position:relative;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+  .art::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--terra);transform:scaleY(0);transform-origin:top;transition:transform .3s var(--ease)}
+  .art:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(34,41,31,.09);border-color:var(--terra)}
+  .art:hover::before{transform:scaleY(1)}
+  .art-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .art-cat{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
+  .art-num{font-family:var(--serif);font-size:22px;color:var(--line)}
+  .art h3{font-family:var(--serif);font-weight:400;font-size:29px;line-height:1.12;letter-spacing:-.01em;margin-bottom:12px;color:var(--forest)}
+  .art p{font-size:14.5px;color:var(--muted);line-height:1.6;flex:1}
+  .art-foot{margin-top:22px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px}
+  .art-time{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .art-open{font-size:13px;font-weight:600;color:var(--terra);display:inline-flex;align-items:center;gap:7px}
+  .art-open .arw{transition:transform .25s var(--ease)}
+  .art:hover .art-open .arw{transform:translateX(4px)}
+  .art.hidden{display:none}
+
+  /* tools */
+  .tools{background:var(--cream-deep);padding:82px 0}
+  .tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .tool{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .tool-head{padding:26px 30px 22px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:flex-start}
+  .tool-ico{width:44px;height:44px;flex:none;background:var(--forest);border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .tool-ico svg{width:24px;height:24px}
+  .tool-head h3{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1;color:var(--forest)}
+  .tool-head p{font-size:13.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+  .tool-body{padding:24px 30px 30px;flex:1}
+
+  /* checklist */
+  .progress-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+  .progress-row span{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .progress-row b{font-family:var(--serif);font-size:26px;color:var(--terra);font-weight:400}
+  .bar{height:6px;background:var(--cream-deep);border-radius:100px;overflow:hidden;margin-bottom:22px}
+  .bar-fill{height:100%;background:var(--terra);width:0;transition:width .4s var(--ease);border-radius:100px}
+  .checks{display:flex;flex-direction:column;gap:2px}
+  .check{display:flex;gap:13px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14.5px;line-height:1.45;transition:opacity .2s}
+  .check:last-child{border:none}
+  .check .box{width:20px;height:20px;flex:none;border:1.5px solid var(--forest);border-radius:3px;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+  .check .box svg{width:13px;height:13px;opacity:0;transition:opacity .2s}
+  .check.done{opacity:.5}
+  .check.done .box{background:var(--forest)}
+  .check.done .box svg{opacity:1}
+  .check.done .txt{text-decoration:line-through}
+  .check .txt b{color:var(--forest);font-weight:600}
+  .reset{font-family:var(--mono);font-size:11px;color:var(--muted);border-bottom:1px solid var(--muted);padding-bottom:1px;margin-top:18px;display:inline-block}
+  .reset:hover{color:var(--terra);border-color:var(--terra)}
+
+  /* keyword tool */
+  .kw-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .kw-tab{font-family:var(--mono);font-size:11px;padding:7px 12px;border:1px solid var(--line);border-radius:100px;color:var(--muted);transition:all .2s}
+  .kw-tab:hover,.kw-tab.on{background:var(--mustard);border-color:var(--mustard);color:var(--ink)}
+  .kw-hint{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.5}
+  .kw-list{display:flex;gap:8px;flex-wrap:wrap;min-height:120px;align-content:flex-start}
+  .kw{font-family:var(--mono);font-size:12px;padding:8px 12px;background:var(--cream-deep);border:1px solid var(--line);border-radius:var(--radius);color:var(--forest);transition:all .2s;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  .kw:hover{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+  .kw .plus{color:var(--terra);font-size:14px}
+  .kw:hover .plus{color:var(--mustard)}
+  .kw.copied{background:var(--terra);color:var(--white);border-color:var(--terra)}
+  .kw.copied .plus{color:var(--white)}
+  .kw-foot{margin-top:18px;font-family:var(--mono);font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+
+  /* CTA band */
+  .band{padding:74px 0;background:var(--terra);color:var(--white);position:relative;overflow:hidden}
+  .band-inner{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;z-index:2}
+  .band h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.5vw,56px);line-height:1.02;letter-spacing:-.01em;margin:14px 0 18px}
+  .band h2 em{color:var(--mustard);font-style:italic}
+  .band p{font-size:16px;max-width:480px;color:rgba(253,250,243,.9);line-height:1.65}
+  .band .btn{background:var(--white);color:var(--terra-deep);border-color:var(--white);font-size:15px;padding:15px 26px}
+  .band .btn:hover{background:var(--cream)}
+  .band-art{position:absolute;right:-40px;top:-30px;opacity:.16;width:340px;pointer-events:none}
+
+  /* footer */
+  footer{background:var(--forest);color:rgba(247,241,229,.75);padding:54px 0 30px}
+  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:36px;border-bottom:1px solid rgba(247,241,229,.14)}
+  .foot-brand .logo{color:var(--cream);font-size:30px;margin-bottom:14px}
+  .foot-brand p{font-size:13.5px;max-width:280px;line-height:1.6}
+  .foot-col h4{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mustard);margin-bottom:16px}
+  .foot-col a{display:block;font-size:13.5px;padding:5px 0;transition:color .2s}
+  .foot-col a:hover{color:var(--cream)}
+  .foot-bot{padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:rgba(247,241,229,.5)}
+
+  /* modal */
+  .modal{position:fixed;inset:0;background:rgba(34,41,31,.62);backdrop-filter:blur(5px);z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
+  .modal.show{display:flex}
+  .modal-card{background:var(--cream);width:min(760px,100%);max-height:88vh;overflow-y:auto;border-radius:var(--radius);position:relative;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+  .modal-close{position:sticky;top:14px;float:right;margin:14px 14px 0 0;width:38px;height:38px;background:var(--forest);color:var(--cream);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;z-index:3;line-height:1}
+  .modal-body{padding:52px 56px 56px}
+  .modal-cat{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
+  .modal-body h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.5vw,50px);line-height:1.05;letter-spacing:-.01em;margin:16px 0 12px;color:var(--forest)}
+  .modal-meta{font-family:var(--mono);font-size:11px;color:var(--muted);padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:28px}
+  .article-content h4{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--terra);margin:30px 0 10px;line-height:1.15}
+  .article-content p{font-size:16px;line-height:1.75;margin-bottom:16px;color:#333a2e}
+  .article-content p b{color:var(--forest);font-weight:600}
+  .article-content ul{margin:0 0 18px;padding-left:0;list-style:none}
+  .article-content li{font-size:16px;line-height:1.7;padding:8px 0 8px 28px;position:relative;color:#333a2e}
+  .article-content li::before{content:"→";position:absolute;left:0;color:var(--terra);font-weight:600}
+  .article-content .ejemplo{background:var(--cream-deep);border-left:3px solid var(--mustard);padding:18px 22px;margin:20px 0;font-size:15px;line-height:1.65}
+  .article-content .ejemplo .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);display:block;margin-bottom:8px}
+  .article-content .tip{background:var(--forest);color:var(--cream);padding:18px 22px;margin:22px 0;border-radius:var(--radius);font-size:15px;line-height:1.6}
+  .article-content .tip b{color:var(--mustard)}
+  .modal-cta{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .modal-cta span{font-size:14px;color:var(--muted)}
+
+  @media(max-width:900px){
+    .hero-grid,.tools-grid,.band-inner{grid-template-columns:1fr}
+    .hero-art{max-width:460px}
+    .articles{grid-template-columns:1fr}
+    .nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:var(--cream);flex-direction:column;align-items:stretch;padding:16px 32px;gap:0;border-bottom:1px solid var(--line)}
+    .nav-links.show{display:flex}
+    .nav-links a{padding:12px 0;border-bottom:1px solid var(--line)}
+    .menu-btn{display:block}
+    .modal-body{padding:44px 28px 40px}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 20px}
+    .hero{padding:52px 0 40px}
+    .strip-stats{gap:24px}
+    .strip-stat b{font-size:28px}
+    .sec{padding:60px 0}
+    .art{padding:24px 22px}
+    .art h3{font-size:26px}
+    .tool-head,.tool-body{padding-left:22px;padding-right:22px}
+    .band-art{display:none}
+    .modal-body h2{font-size:36px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="Brio-Landing.html"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#1F3B2D"/><path d="M12 29V13h6.2c4.1 0 6.5 2.2 6.5 5.6 0 2.4-1.3 4.1-3.3 4.8L26 29h-4.3l-4-5.2h-2.1V29H12zm3.6-8.2h2.4c1.9 0 3-1 3-2.6 0-1.6-1.1-2.5-3-2.5h-2.4v5.1z" fill="#F7F1E5"/><circle cx="29" cy="11.5" r="2.4" fill="#C25A3C"/><rect x="12" y="32" width="14" height="2" rx="1" fill="#E0A336"/></svg>br<span class="i-accent">í</span>o</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="Brio-Landing.html#como-funciona">Cómo funciona</a>
+      <a href="Brio-Templates.html">Plantillas</a>
+      <a href="Brio-Recursos.html">Consejos</a>
+      <a href="Brio-Landing.html#precios">Precios</a>
+    </nav>
+    <a class="nav-cta" href="Brio-Check.html">Analizar mi CV <span>→</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menú">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Recursos / Brío</div>
+      <h1>Cómo buscar trabajo <em>de verdad</em> en inglés.</h1>
+      <p class="lede">Guías cortas, sin relleno y con ejemplos reales. Lo que nadie te dice cuando vienes de hispanoamérica y el CV en inglés te devuelve <b>silencio</b>.</p>
+    </div>
+    <div class="hero-art">
+      <div class="frame">
+        <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de apuntes y un CV con anotaciones">
+          <rect width="420" height="320" fill="#EFE5D2"/>
+          <!-- notebook -->
+          <g transform="translate(38 44)">
+            <rect x="0" y="0" width="210" height="230" rx="4" fill="#FDFAF3" stroke="#1F3B2D" stroke-width="2.5"/>
+            <rect x="0" y="0" width="18" height="230" fill="#E0A336"/>
+            <g stroke="#D8CBB6" stroke-width="1.5">
+              <line x1="34" y1="34" x2="192" y2="34"/><line x1="34" y1="60" x2="192" y2="60"/>
+              <line x1="34" y1="86" x2="192" y2="86"/><line x1="34" y1="112" x2="192" y2="112"/>
+              <line x1="34" y1="138" x2="192" y2="138"/><line x1="34" y1="164" x2="192" y2="164"/>
+              <line x1="34" y1="190" x2="192" y2="190"/>
+            </g>
+            <rect x="34" y="20" width="94" height="9" rx="4.5" fill="#1F3B2D"/>
+            <rect x="34" y="46" width="150" height="6" rx="3" fill="#C9C0AD"/>
+            <rect x="34" y="72" width="120" height="6" rx="3" fill="#C9C0AD"/>
+            <rect x="34" y="98" width="140" height="6" rx="3" fill="#C9C0AD"/>
+            <rect x="34" y="124" width="100" height="6" rx="3" fill="#C9C0AD"/>
+            <!-- red circle correction -->
+            <ellipse cx="104" cy="99" rx="62" ry="18" fill="none" stroke="#C25A3C" stroke-width="2.5" transform="rotate(-6 104 99)"/>
+            <path d="M150 128 q14 10 26 -2" fill="none" stroke="#C25A3C" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <!-- pencil -->
+          <g transform="translate(262 96) rotate(28)">
+            <rect x="0" y="0" width="14" height="150" rx="2" fill="#E0A336"/>
+            <rect x="0" y="0" width="14" height="16" fill="#C25A3C"/>
+            <path d="M0 150 L7 168 L14 150 Z" fill="#EFE5D2"/>
+            <path d="M4 162 L7 168 L10 162 Z" fill="#1F3B2D"/>
+          </g>
+          <!-- coffee -->
+          <g transform="translate(292 210)">
+            <path d="M0 8 h48 v34 a10 10 0 0 1 -10 10 h-28 a10 10 0 0 1 -10 -10 z" fill="#C25A3C"/>
+            <path d="M48 16 a12 12 0 0 1 0 20" fill="none" stroke="#C25A3C" stroke-width="4"/>
+            <ellipse cx="24" cy="8" rx="24" ry="6" fill="#A84429"/>
+            <path d="M14 -14 q-6 -8 0 -16 M26 -12 q-6 -8 0 -16" fill="none" stroke="#1F3B2D" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+          </g>
+          <!-- check stamp -->
+          <g transform="translate(238 40) rotate(9)">
+            <circle cx="34" cy="34" r="32" fill="none" stroke="#1F3B2D" stroke-width="2.5"/>
+            <path d="M20 35 l10 10 l20 -22" fill="none" stroke="#1F3B2D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="sticker">100% en español</div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap strip-inner">
+    <div class="lead">Lo fácil no es escribir. Es <span>que te lean.</span></div>
+    <div class="strip-stats">
+      <div class="strip-stat"><b>8</b><span>guías prácticas</span></div>
+      <div class="strip-stat"><b>10</b><span>pasos del checklist</span></div>
+      <div class="strip-stat"><b>5</b><span>roles con palabras clave</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="sec" id="guides">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">01 / Guías</div>
+        <h2>Lo que nadie te <em>explica</em></h2>
+      </div>
+      <p class="note">Escrito para gente que ya sabe hacer su trabajo, pero no sabe cómo contarlo en un CV gringo. Toca una para leerla.</p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter on" data-f="all">Todas</button>
+      <button class="filter" data-f="cv">CV</button>
+      <button class="filter" data-f="ats">ATS</button>
+      <button class="filter" data-f="carta">Cartas</button>
+      <button class="filter" data-f="entrevista">Entrevistas</button>
+      <button class="filter" data-f="salario">Sueldo</button>
+    </div>
+    <div class="articles" id="articles"></div>
+  </div>
+</section>
+
+<section class="tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">02 / Herramientas</div>
+        <h2>Dos cosas <em>útiles</em> ya mismo</h2>
+      </div>
+      <p class="note">Sin registro. Funcionan aquí y se quedan guardadas en tu navegador.</p>
+    </div>
+    <div class="tools-grid">
+      <!-- checklist -->
+      <div class="tool">
+        <div class="tool-head">
+          <div class="tool-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#E0A336" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <div><h3>Lista de búsqueda</h3><p>10 pasos que la mayoría se salta. Marca lo que ya hiciste.</p></div>
+        </div>
+        <div class="tool-body">
+          <div class="progress-row"><span>Tu avance</span><b id="pct">0%</b></div>
+          <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+          <div class="checks" id="checks"></div>
+          <button class="reset" id="resetChecks">↺ Empezar de nuevo</button>
+        </div>
+      </div>
+      <!-- keywords -->
+      <div class="tool">
+        <div class="tool-head">
+          <div class="tool-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#E0A336" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M2 13h20"/></svg></div>
+          <div><h3>Palabras que el ATS busca</h3><p>Elige un rol y copia las palabras que debe aparecer en tu CV.</p></div>
+        </div>
+        <div class="tool-body">
+          <div class="kw-tabs" id="kwTabs"></div>
+          <p class="kw-hint">Toca una palabra para copiarla. Pégala en tu CV <b>solo si de verdad la respalda tu experiencia</b>.</p>
+          <div class="kw-list" id="kwList"></div>
+          <div class="kw-foot"><span>✳</span> El truco no es meter palabras: es usar las mismas que el anuncio.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <svg class="band-art" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="#FDFAF3" stroke-width="2"/><circle cx="100" cy="100" r="62" fill="none" stroke="#FDFAF3" stroke-width="2"/><path d="M60 100 L88 128 L145 68" fill="none" stroke="#FDFAF3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="wrap band-inner">
+    <div>
+      <div class="eyebrow" style="color:var(--mustard)">Tu turno</div>
+      <h2>Ya sabes qué hacer. <em>Ahora hazlo.</em></h2>
+      <p>Pega el anuncio de ese trabajo que te gusta. Brío te dice qué le falta a tu CV y te lo reescribe con tus palabras.</p>
+    </div>
+    <a class="btn" href="Brio-Check.html">Probar el análisis gratis <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="Brio-Landing.html">br<span class="i-accent">í</span>o</a>
+        <p>Tu experiencia no es el problema. Es cómo la cuentas. Hecho para hispanos que buscan trabajo en inglés.</p>
+      </div>
+      <div class="foot-col"><h4>Producto</h4><a href="Brio-Landing.html#como-funciona">Cómo funciona</a><a href="Brio-Templates.html">Plantillas</a><a href="Brio-Check.html">Analizar mi CV</a><a href="Brio-Landing.html#precios">Precios</a></div>
+      <div class="foot-col"><h4>Aprender</h4><a href="Brio-Recursos.html">Consejos</a><a href="Brio-Landing.html#faq">Preguntas frecuentes</a><a href="Brio-CoverLetter.html">Cartas de presentación</a></div>
+      <div class="foot-col"><h4>Tu espacio</h4><a href="Brio-Dashboard.html">Mi espacio</a><a href="Brio-Editor.html">Editar CV</a><a href="Brio-Account.html">Entrar</a></div>
+    </div>
+    <div class="foot-bot"><span>© 2026 Brío. Hecho con cuidado.</span><span>Español / English</span></div>
+  </div>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="Cerrar">×</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ---------- articles data ---------- */
+var ARTICLES=[
+  {id:'cv-ingles',cat:'cv',catLabel:'CV',num:'01',time:'6 min',title:'Tu CV en inglés no es una traducción',
+   desc:'El error más caro: traducir palabra por palabra. Cómo escribir logros que un reclutador gringo entiende en 10 segundos.',
+   body:`<p>Si tradujiste "responsable de atención al cliente" como "responsible of customer attention", ya perdiste. No porque esté mal escrito —está mal <b>pensado</b>. En inglés no se describe el puesto, se describe el resultado.</p>
+   <h4>El cambio mental</h4>
+   <p>En español tendemos a escribir el cargo: "encargada de ventas". En inglés se espera la acción + el número: <b>"Grew regional sales 23% in 12 months"</b>. Mismo trabajo, otra lógica. El reclutador no quiere saber qué decía tu contrato, quiere saber qué pasó porque estuviste ahí.</p>
+   <div class="ejemplo"><span class="lbl">Antes / Después</span><span style="color:var(--terra-deep)">No:</span> "Encargada del área de recursos humanos"<br><span style="color:var(--forest)">Sí:</span> "Reduced hiring time from 45 to 28 days by redesigning the onboarding process"</div>
+   <h4>Tres reglas que valen oro</h4>
+   <ul><li>Empieza cada bullet con un verbo en pasado: <b>Managed, Led, Built, Cut, Grew</b>. Nunca con "Responsible for".</li><li>Mete un número donde puedas: dinero, tiempo, personas, porcentaje. Aunque sea aproximado.</li><li>Si no tienes número, usa escala: "team of 6", "3 countries", "40+ clients".</li></ul>
+   <div class="tip"><b>Ojo con los falsos amigos:</b> "actualmente" no es "actually" (es <i>currently</i>). "Éxito" no es <i>success</i> como adjetivo. "Asistir" no es <i>to assist</i> cuando quieres decir "attend". Estos delatores delatan traducción.</div>
+   <p>Y no, no necesitas un CV de dos páginas. Una, apretada, con los últimos 10 años y lo que importa para <b>ese</b> puesto. El resto se lo cuentas en la entrevista.</p>`},
+
+  {id:'ats',cat:'ats',catLabel:'ATS',num:'02',time:'5 min',title:'El ATS no te odia, solo no te entiende',
+   desc:'Qué es ese "filtro" del que todos hablan y por qué tu CV perfecto nunca llega a manos de una persona.',
+   body:`<p>El ATS (Applicant Tracking System) es un software que lee tu CV antes que un humano. No es inteligente: <b>busca coincidencias de texto</b>. Si el anuncio dice "bilingual customer support" y tu CV dice "atención bilingüe al cliente", para el sistema no es lo mismo.</p>
+   <h4>Qué revisa de verdad</h4>
+   <ul><li><b>Palabras clave del puesto.</b> Las que aparecen en el anuncio, en inglés, tal cual.</li><li><b>Formato.</b> Tablas, columnas, íconos y cuadros de texto se leen mal o se ignoran. Una columna, fuente estándar.</li><li><b>Secciones reconocibles.</b> "Experience", "Education", "Skills" — con esos nombres, no "Mi trayectoria".</li></ul>
+   <div class="ejemplo"><span class="lbl">Caso real</span>Tu CV dice "Manejo de CRM (Salesforce)". El anuncio pide "Salesforce CRM". Suena igual, pero si el sistema busca la frase exacta, la primera versión puede no contar.</div>
+   <h4>Cómo adaptar sin mentir</h4>
+   <p>Lee el anuncio y subraya los términos que <b>sí corresponden</b> a lo que hiciste. Si tienes esa experiencia, pon la palabra en inglés. Si no la tienes, no la inventes: el reclutador te va a preguntar y ahí se acaba todo.</p>
+   <div class="tip"><b>La prueba de los 30 segundos:</b> copia tu CV en un bloc de notas. Si el texto sale desordenado o con columnas rotas, el ATS verá lo mismo. Arregla el PDF antes de seguir.</div>`},
+
+  {id:'carta',cat:'carta',catLabel:'Cartas',num:'03',time:'5 min',title:'La carta que sí se lee (y no es un poema)',
+   desc:'Olvídate de "Me dirijo a usted con gran entusiasmo". Cómo escribir tres párrafos que un reclutador no salte.',
+   body:`<p>La mayoría de las cartas de presentación se escriben para sonar educadas. El problema es que suenan a plantilla. Un reclutador lee <b>menos de 20 segundos</b> por carta. Ve directo al grano.</p>
+   <h4>La estructura que funciona</h4>
+   <ul><li><b>Párrafo 1:</b> qué puesto te interesa y una frase de por qué tú, con algo concreto del anuncio.</li><li><b>Párrafo 2:</b> un logro tuyo que responda a lo que piden. Un número, una historia corta.</li><li><b>Párrafo 3:</b> cómo cerrarás el círculo — "Me encantaría conversar sobre cómo puedo aportar a [equipo/X]".</li></ul>
+   <div class="ejemplo"><span class="lbl">No escribas</span>"Estoy muy interesado en la posición ofrecida, ya que considero que mi perfil se ajusta ampliamente a lo requerido."<br><br><span class="lbl">Escribe mejor</span>"When I saw you're hiring a bilingual support lead for a LATAM market, I thought of the team I built at [empresa] — we cut response time in half while serving 2,000+ customers."</div>
+   <h4>Un truco que casi nadie usa</h4>
+   <p>Menciona algo específico de la empresa del anuncio: un producto, una noticia reciente, un valor. Demuestra que no enviaste la misma carta a 30 lugares. <b>Eso sí se nota.</b></p>
+   <div class="tip"><b>Si no sabes el nombre del reclutador:</b> "Hiring Team" está bien. Un "Estimado Sr./Sra." mal adivinado queda peor que nada.</div>`},
+
+  {id:'sin-experiencia',cat:'cv',catLabel:'CV',num:'04',time:'4 min',title:'Sin experiencia también se postula',
+   desc:'Cómo llenar un CV cuando tu primer trabajo es el primero. Prácticas, proyectos, voluntariado y trabajo informal cuentan.',
+   body:`<p>"Pero es que nunca he trabajado de esto." Escucho esto cada semana. La experiencia no solo viene con un contrato: viene con <b>cosas que hiciste y puedes demostrar</b>.</p>
+   <h4>Lo que sí cuenta</h4>
+   <ul><li>Proyectos de clase o personales con un resultado claro.</li><li>Prácticas, aunque sean de 3 meses.</li><li>Voluntariado organizando eventos, redes o logística.</li><li>El trabajo informal: ayudar en el negocio de tu familia también es experiencia.</li></ul>
+   <div class="ejemplo"><span class="lbl">Reescrito</span>"Ayudaba en la tienda de mi familia" → <b>"Managed daily inventory and POS for a 2-person retail operation; handled 60+ customers/day during peak season"</b>.</div>
+   <h4>Cómo llamar a la sección</h4>
+   <p>Si no tienes experiencia laboral formal, usa <b>"Relevant Projects"</b> o <b>"Volunteer Experience"</b> en lugar de "Work Experience". Es honesto y le da al reclutador algo con qué enganchar.</p>
+   <div class="tip"><b>No pongas "Sin experiencia".</b> Nunca. Enfócate en lo que sí puedes probar. Todo el mundo empezó en algún lugar.</div>`},
+
+  {id:'errores',cat:'cv',catLabel:'CV',num:'05',time:'6 min',title:'5 errores que delatan un CV hispano',
+   desc:'La foto, el DNI, los datos de contacto y otros detalles que restan puntos en EE.UU. y no en tu país.',
+   body:`<p>Lo que es normal en España o México puede ser un filtro automático de descarte en Estados Unidos. Estos son los cinco que veo una y otra vez.</p>
+   <h4>1. Foto</h4>
+   <p>En EE.UU. <b>no se pone foto</b>. Puede generar sesgo y muchas empresas ni la quieren ver. Quitarla es gratis y te quita un problema.</p>
+   <h4>2. Datos personales de más</h4>
+   <p>Estado civil, DNI/NIE, fecha de nacimiento, dirección completa: nada de eso. Solo nombre, teléfono, correo, ciudad y LinkedIn. En EE.UU. poner menos es <b>más profesional</b>.</p>
+   <h4>3. Referencias incluidas</h4>
+   <p>"Referencias disponibles a solicitud" es ruido. Usa ese espacio para un logro. Las referencias se piden cuando te llaman, no antes.</p>
+   <h4>4. "Curriculum Vitae" como título</h4>
+   <p>Tu nombre ya es el título. Y en inglés el documento se llama <b>resume</b>, no curriculum vitae. El ATS a veces distingue.</p>
+   <h4>5. Mucha página, poco contenido</h4>
+   <p>Dos o tres páginas con texto pequeño no impresionan a nadie. <b>Una página bien apretada</b> gana siempre.</p>
+   <div class="tip"><b>Bonus:</b> guarda el archivo como <b>Apellido_Nombre_Resume.pdf</b>. Nada de "CV_final_v3_actualizado.pdf". El nombre del archivo también se ve.</div>`},
+
+  {id:'entrevista',cat:'entrevista',catLabel:'Entrevistas',num:'06',time:'7 min',title:'La entrevista en inglés: prepara historias, no respuestas',
+   desc:'Cómo responder "cuéntame de ti" y las preguntas difíciles sin memorizar un guion que se te olvidará.',
+   body:`<p>Memorizar respuestas es la peor estrategia: te quedas en blanco si cambian la pregunta. En su lugar, prepara <b>4 o 5 historias</b> tuyas que puedas contar en distintos ordenes.</p>
+   <h4>El método que funciona</h4>
+   <p>Para cada historia, ten claro: situación, problema, qué hiciste tú y resultado. En inglés se llama <b>STAR</b> (Situation, Task, Action, Result) y es la estructura que los entrevistadores esperan.</p>
+   <div class="ejemplo"><span class="lbl">Pregunta</span>"Tell me about a time you had a difficult customer."<br><br><span class="lbl">Tu historia</span>Cliente enojado por un error → escuché sin interrumpir → le ofrecí una solución concrete en 5 minutos → se quedó y renovó el contrato.</div>
+   <h4>Cuéntame de ti</h4>
+   <p>No recites tu CV. Una respuesta de <b>90 segundos</b>: quién eres, de dónde vienes, qué sabes hacer y por qué estás ahí. Termina conectando con el puesto. Ensáyalo en voz alta, cronometrado.</p>
+   <h4>Si no entiendes algo</h4>
+   <p>Pide que repitan. <b>"Sorry, could you say that a bit slower?"</b> es totalmente normal. Mejor preguntar que responder cualquier cosa.</p>
+   <div class="tip"><b>No te disculpes por tu acento.</b> Se entiende, y los equipos serios lo saben. Tu valor está en lo que sabes, no en cómo suenas.</div>`},
+
+  {id:'salario',cat:'salario',catLabel:'Sueldo',num:'07',time:'5 min',title:'¿Cuánto pedir? (sin morir en el intento)',
+   desc:'Cómo investigar el suelo, responder la pregunta del salario y negociar sin sonar desesperado ni arrogante.',
+   body:`<p>La pregunta del salario llega antes de que quieras. Y si vienes de un país con otra moneda y otro costo de vida, es aún más raro. Respira: hay forma de responder sin atraparte.</p>
+   <h4>Antes de la entrevista</h4>
+   <ul><li>Busca el rango en <b>Glassdoor, Levels.fyi o Indeed</b> para el puesto y la ciudad.</li><li>Mira si el anuncio ya da rango — en varios estados de EE.UU. es obligatorio.</li><li>Define tu <b>mínimo aceptable</b> antes de entrar. Ese número es tu ancla privada.</li></ul>
+   <h4>Cuando te preguntan</h4>
+   <p>Si puedes, devuelve la pregunta: <b>"I'd love to hear the range you have budgeted for this role."</b> Si insisten, da un rango basado en tu investigación, con el mínimo por encima de tu ancla.</p>
+   <div class="ejemplo"><span class="lbl">Frase útil</span>"Based on what I've seen for this role in [city], I'm looking for something in the $X–$Y range, depending on the full package."</div>
+   <h4>Bruto, neto y extras</h4>
+   <p>En EE.UU. siempre hablan de <b>salario bruto anual</b>. No confundas con el <i>take-home</i> (lo que llega a tu cuenta después de impuestos) y no mezcles monedas: si es un puesto en EE.UU., habla en dólares.</p>
+   <div class="tip"><b>No des tu número actual.</b> Tu historial salarial no debería definir tu nuevo suelo, y en varios estados preguntarlo ya es ilegal.</div>`},
+
+  {id:'desde-latam',cat:'cv',catLabel:'CV',num:'08',time:'6 min',title:'Postularse a EE.UU. desde México, Colombia o Argentina',
+   desc:'Zona horaria, disponibilidad, permiso de trabajo y esas dudas que nadie te contesta. Cómo sortearlas en el CV.',
+   body:`<p>Postularse en remoto desde otro país tiene trabas reales, pero muchas se resuelven con <b>claridad desde el principio</b>. Lo que mata es la ambigüedad.</p>
+   <h4>Permiso de trabajo</h4>
+   <p>Si necesitas patrocinio o visa, dilo de forma simple. Hay empresas que no patrocinan y otras que sí: mejor filtrar ahora y no en la tercera entrevista. Una línea basta: <b>"Authorized to work in [país]; open to visa sponsorship for US roles"</b>.</p>
+   <h4>Zona horaria y disponibilidad</h4>
+   <p>Pon tu zona en el CV o en la carta: <b>"Based in Mexico City (CST), available to overlap with US Eastern hours"</b>. esto quita la duda de si vas a estar conectado cuando el equipo lo necesita.</p>
+   <div class="ejemplo"><span class="lbl">En la carta</span>"I'm based in Bogotá but keep US Eastern hours and travel to the US twice a year. Happy to discuss how that could work for the team."</div>
+   <h4>Pago y moneda</h4>
+   <p>Pregunta cómo pagan si es remoto internacional: transferencia, PayPal, plataforma de nómina. Y aclara en qué moneda. <b>No asumas que es en dólares</b> solo porque la empresa es gringa.</p>
+   <div class="tip"><b>El idioma importa menos de lo que crees.</b> Si el equipo trabaja en inglés y tú te desenvuelves, tu acento no es el filtro. Tu claridad al escribir y tu disposición a comunicarte, sí.</div>`}
+];
+
+/* ---------- render articles ---------- */
+var artWrap=document.getElementById('articles');
+function renderArts(filter){
+  artWrap.innerHTML='';
+  ARTICLES.forEach(function(a){
+    if(filter!=='all'&&a.cat!==filter)return;
+    var el=document.createElement('button');
+    el.className='art';
+    el.innerHTML='<div class="art-top"><span class="art-cat">'+a.catLabel+'</span><span class="art-num">'+a.num+'</span></div>'+
+      '<h3>'+a.title+'</h3><p>'+a.desc+'</p>'+
+      '<div class="art-foot"><span class="art-time">'+a.time+' de lectura</span><span class="art-open">Leer <span class="arw">→</span></span></div>';
+    el.onclick=function(){openModal(a);history.replaceState(null,'','#articulo/'+a.id)};
+    artWrap.appendChild(el);
+  });
+}
+renderArts('all');
+document.querySelectorAll('.filter').forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll('.filter').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');renderArts(b.dataset.f);
+  };
+});
+
+/* ---------- modal ---------- */
+var modal=document.getElementById('modal'),modalBody=document.getElementById('modalBody');
+function openModal(a){
+  modalBody.innerHTML='<div class="modal-cat">'+a.catLabel+' / Brío</div>'+
+    '<h2>'+a.title+'</h2><div class="modal-meta">'+a.time+' de lectura · Guía práctica</div>'+
+    '<div class="article-content">'+a.body+'</div>'+
+    '<div class="modal-cta"><span>¿Quieres aplicar esto a tu CV ahora?</span><a class="btn" href="Brio-Check.html">Analizar mi CV <span class="arrow">→</span></a></div>';
+  modal.classList.add('show');document.body.style.overflow='hidden';
+}
+function closeModal(){modal.classList.remove('show');document.body.style.overflow='';if(location.hash.indexOf('#articulo/')===0)history.replaceState(null,'','#guides')}
+
+/* 深链：直接用 #articulo/xxx 打开某篇，方便分享与收藏 */
+(function(){
+  var m=location.hash.match(/^#articulo\/([\w-]+)/);
+  if(!m)return;
+  var a=ARTICLES.filter(function(x){return x.id===m[1]})[0];
+  if(a)setTimeout(function(){openModal(a)},60);
+})();
+document.getElementById('modalClose').onclick=closeModal;
+modal.onclick=function(e){if(e.target===modal)closeModal()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+
+/* ---------- checklist ---------- */
+var CHECKS=[
+  {t:'Definir <b>un solo puesto</b> objetivo (no "busco cualquier cosa")'},
+  {t:'Elegir un <b>CV en inglés</b> de una página, sin foto'},
+  {t:'Reescribir 3 logros con <b>verbo + número</b>'},
+  {t:'Ajustar el CV a las <b>palabras clave del anuncio</b>'},
+  {t:'Crear perfil de <b>LinkedIn</b> con el mismo título que el CV'},
+  {t:'Escribir una <b>carta distinta</b> para cada empresa'},
+  {t:'Configurar <b>alertas de empleo</b> en 2 portales'},
+  {t:'Preparar 4 historias <b>STAR</b> para la entrevista'},
+  {t:'Investigar el <b>rango salarial</b> del puesto y la ciudad'},
+  {t:'Pedir 2 <b>referencias</b> con anticipación (y avisarles)'}
+];
+var checksWrap=document.getElementById('checks');
+var done=[];
+try{done=JSON.parse(localStorage.getItem('brio_checks')||'[]')}catch(e){done=[]}
+function renderChecks(){
+  checksWrap.innerHTML='';
+  CHECKS.forEach(function(c,i){
+    var el=document.createElement('div');
+    el.className='check'+(done.indexOf(i)>-1?' done':'');
+    el.innerHTML='<span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#FDFAF3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg></span><span class="txt">'+c.t+'</span>';
+    el.onclick=function(){
+      var p=done.indexOf(i);
+      if(p>-1)done.splice(p,1);else done.push(i);
+      localStorage.setItem('brio_checks',JSON.stringify(done));renderChecks();
+    };
+    checksWrap.appendChild(el);
+  });
+  var pct=Math.round(done.length/CHECKS.length*100);
+  document.getElementById('pct').textContent=pct+'%';
+  document.getElementById('barFill').style.width=pct+'%';
+}
+renderChecks();
+document.getElementById('resetChecks').onclick=function(){done=[];localStorage.removeItem('brio_checks');renderChecks()};
+
+/* ---------- keyword tool ---------- */
+var KWS={
+  'Atención al cliente':['bilingual','customer support','CRM','ticket resolution','de-escalation','active listening','SLA','customer satisfaction','onboarding','escalation','multichannel','conflict resolution'],
+  'Ventas':['pipeline','quota attainment','lead generation','closing','B2B','cold outreach','negotiation','CRM (Salesforce)','revenue growth','account management','forecasting','upselling'],
+  'Marketing':['SEO','content strategy','campaign management','analytics','Google Analytics','email marketing','social media','A/B testing','conversion rate','brand awareness','KPIs','segmentation'],
+  'Administración':['scheduling','data entry','reporting','MS Excel','process improvement','inventory','bookkeeping','vendor management','documentation','coordination','MS Office','attention to detail'],
+  'Tecnología':['JavaScript','React','Git','API integration','debugging','agile/Scrum','SQL','cloud (AWS)','CI/CD','unit testing','code review','problem-solving']
+};
+var kwTabs=document.getElementById('kwTabs'),kwList=document.getElementById('kwList');
+Object.keys(KWS).forEach(function(name,idx){
+  var b=document.createElement('button');b.className='kw-tab'+(idx===0?' on':'');b.textContent=name;
+  b.onclick=function(){
+    document.querySelectorAll('.kw-tab').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');renderKW(name);
+  };kwTabs.appendChild(b);
+});
+function renderKW(role){
+  kwList.innerHTML='';
+  KWS[role].forEach(function(k){
+    var el=document.createElement('div');el.className='kw';
+    el.innerHTML='<span class="plus">+</span>'+k;
+    el.onclick=function(){
+      if(navigator.clipboard)navigator.clipboard.writeText(k);
+      el.classList.add('copied');setTimeout(function(){el.classList.remove('copied')},1100);
+    };
+    kwList.appendChild(el);
+  });
+}
+renderKW(Object.keys(KWS)[0]);
+
+/* ---------- mobile menu ---------- */
+document.getElementById('menuBtn').onclick=function(){document.getElementById('navLinks').classList.toggle('show')};
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta de presentación — Brío</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7F1E5; --cream-deep:#EFE5D2; --ink:#22291F;
+    --forest:#1F3B2D; --forest-soft:#2E5442; --terra:#C25A3C; --terra-deep:#A84429;
+    --mustard:#E0A336; --line:#D8CBB6; --muted:#6D6A5C; --white:#FDFAF3;
+    --serif:'Instrument Serif',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif; --mono:'DM Mono',monospace;
+    --radius:3px; --ease:cubic-bezier(.22,.68,0,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  button,input,textarea{font-family:inherit}
+  button{cursor:pointer;border:none;background:none;color:inherit}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(247,241,229,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1400px;margin:0 auto;padding:0 30px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand img{width:34px;height:34px}
+  .brand .word{font-family:var(--serif);font-size:29px;line-height:1;color:var(--forest);letter-spacing:-.02em}
+  .brand .word i{color:var(--terra);font-style:normal}
+  .nav-links{display:flex;gap:28px;font-size:13.5px;font-weight:500;color:var(--muted)}
+  .nav-links a:hover{color:var(--terra)}
+  .nav-links a.on{color:var(--forest);font-weight:600}
+  .avatar{width:34px;height:34px;border-radius:50%;background:var(--forest);color:var(--mustard);display:grid;place-items:center;font-family:var(--mono);font-size:12px}
+
+  .page{max-width:1400px;margin:0 auto;padding:38px 30px 80px}
+  .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:30px;flex-wrap:wrap}
+  .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;gap:11px;margin-bottom:12px}
+  .eyebrow::before{content:"";width:20px;height:1px;background:currentColor}
+  .page-head h1{font-family:var(--serif);font-size:clamp(38px,4.5vw,58px);font-weight:400;line-height:1.02;color:var(--forest)}
+  .page-head h1 em{font-style:italic;color:var(--terra)}
+  .page-head p{font-size:15px;color:var(--muted);max-width:480px;margin-top:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:11px 19px;border-radius:var(--radius);transition:transform .2s var(--ease),background .2s}
+  .btn-gold{background:var(--mustard);color:var(--forest)}
+  .btn-gold:hover{background:#efb34a;transform:translateY(-2px)}
+
+  .grid{display:grid;grid-template-columns:minmax(360px,.9fr) minmax(420px,1.1fr);gap:28px;align-items:start}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
+  .card-head{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+  .card-head h2{font-family:var(--serif);font-size:23px;font-weight:400;color:var(--forest)}
+  .card-head .n{font-family:var(--mono);font-size:10px;color:var(--muted)}
+  .card-body{padding:22px 24px}
+
+  .fld{margin-bottom:17px}
+  .fld:last-child{margin-bottom:0}
+  .fld label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .fld input,.fld textarea,.fld select{width:100%;background:var(--cream);border:1px solid var(--line);border-radius:2px;padding:11px 13px;font-size:13.5px;color:var(--ink)}
+  .fld input:focus,.fld textarea:focus,.fld select:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 2px rgba(31,59,45,.07)}
+  .fld textarea{resize:vertical;line-height:1.65}
+  #jd{min-height:170px}
+  .tone-row{display:flex;gap:8px;flex-wrap:wrap}
+  .tone{flex:1;min-width:80px;font-family:var(--mono);font-size:10.5px;padding:9px;border:1px solid var(--line);border-radius:2px;color:var(--muted);transition:all .2s}
+  .tone.on{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+  .gen-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--terra);color:var(--white);font-size:14px;font-weight:600;padding:14px;border-radius:var(--radius);margin-top:6px;transition:background .2s,transform .2s var(--ease)}
+  .gen-btn:hover{background:var(--terra-deep);transform:translateY(-2px)}
+  .fine{font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.6;margin-top:14px}
+  .sparks{font-family:var(--mono);font-size:10.5px;color:var(--forest-soft);background:var(--cream);border-left:2px solid var(--mustard);padding:11px 13px;line-height:1.7;margin-top:16px;display:none}
+  .sparks.show{display:block}
+
+  .letter-wrap{position:sticky;top:90px}
+  .letter-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--cream-deep);border:1px solid var(--line);border-bottom:none;border-radius:var(--radius) var(--radius) 0 0}
+  .letter-bar span{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .letter-bar .ok{color:var(--forest-soft)}
+  .letter-scroll{background:#E4DAC6;border:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius);padding:26px;max-height:calc(100vh - 200px);overflow-y:auto}
+  .letter-paper{background:#fff;width:100%;min-height:760px;margin:0 auto;padding:50px 56px;box-shadow:0 8px 30px rgba(0,0,0,.1);color:#1a1a1a;font-size:12.5px;line-height:1.75}
+  .letter-paper textarea{width:100%;min-height:640px;border:none;background:transparent;resize:none;font-family:var(--sans);font-size:12.5px;line-height:1.75;color:#1a1a1a}
+  .letter-paper textarea:focus{outline:none}
+  .letter-ph{color:#999;font-style:italic}
+
+  @media(max-width:980px){.grid{grid-template-columns:1fr}.letter-wrap{position:static}.letter-scroll{max-height:none}}
+  @media(max-width:600px){.page{padding:26px 16px 60px}.nav-links{display:none}.letter-paper{padding:32px 24px}}
+  @media print{
+    @page{size:A4;margin:0}
+    body{background:#fff}
+    header.nav,.page-head,.card,.letter-bar,.no-print{display:none!important}
+    .page{padding:0;max-width:none}
+    .grid{display:block}
+    .letter-wrap,.letter-scroll{display:block;position:static;border:none;background:#fff;padding:0;overflow:visible}
+    .letter-paper{box-shadow:none;min-height:auto;padding:40px 44px}
+    .letter-paper textarea{min-height:auto;height:auto;overflow:visible}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="Brio-Landing.html"><img src="assets/brio-logo.svg" alt=""><span class="word">br<span class="i">í</span>o</span></a>
+    <nav class="nav-links">
+      <a href="Brio-Dashboard.html">Mi espacio</a>
+      <a href="Brio-Editor.html">Mi CV</a>
+      <a href="Brio-CoverLetter.html" class="on">Carta</a>
+      <a href="Brio-Templates.html">Plantillas</a>
+    </nav>
+    <div class="avatar">MG</div>
+  </div>
+</header>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Para ese puesto en concreto</div>
+      <h1>Una carta que <em>no parezca</em> un modelo.</h1>
+      <p>Pega el anuncio. Brío escribe una carta que usa las palabras de esa oferta y tu experiencia real.</p>
+    </div>
+    <button class="btn btn-gold no-print" id="printBtn">↓ Descargar PDF</button>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <div class="card-head"><h2>La oferta</h2><span class="n">PASO 01</span></div>
+      <div class="card-body">
+        <div class="fld"><label>Tu nombre</label><input id="cName" value="María González"></div>
+        <div class="fld"><label>Puesto al que te postulas</label><input id="cRole" value="Customer Success Representative"></div>
+        <div class="fld"><label>Empresa</label><input id="cCompany" value="Northstar Systems"></div>
+        <div class="fld"><label>Tono</label>
+          <div class="tone-row" id="toneRow">
+            <button class="tone on" data-t="natural">Natural</button>
+            <button class="tone" data-t="formal">Formal</button>
+            <button class="tone" data-t="cercano">Cercano</button>
+          </div>
+        </div>
+        <div class="fld"><label>El anuncio (pégalo completo)</label><textarea id="jd" placeholder="Copia aquí la oferta de trabajo...">We are looking for a bilingual Customer Success Representative in Austin, TX. You will manage a portfolio of accounts, resolve conflicts, and help clients get the most out of our Salesforce-based platform. Requirements: bilingual English/Spanish, experience with Salesforce or CRM, strong communication and problem-solving skills, detail oriented, able to multitask in a fast-paced environment.</textarea></div>
+        <button class="gen-btn" id="genBtn">Generar carta <span>→</span></button>
+        <div class="sparks" id="sparks"></div>
+        <div class="fine">Tu texto se guarda en este navegador. Nada se sube a ningún servidor en esta versión de prueba.</div>
+      </div>
+    </section>
+
+    <section class="letter-wrap">
+      <div class="letter-bar"><span>Vista previa · edita lo que quieras</span><span class="ok">✓ Lista para descargar</span></div>
+      <div class="letter-scroll"><div class="letter-paper"><textarea id="letter" spellcheck="false"></textarea></div></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var KEY='brio_letter_v1',tone='natural';
+  var saved=(function(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}})();
+  if(saved&&saved.text){$('letter').value=saved.text;['Name','Role','Company'].forEach(function(k){if(saved[k])$('c'+k).value=saved[k]})}
+  else{$('letter').placeholder='Tu carta aparecerá aquí.\n\nPega el anuncio a la izquierda y pulsa «Generar carta». Después podrás editar cada palabra.'}
+  function store(){localStorage.setItem(KEY,JSON.stringify({text:$('letter').value,name:$('cName').value,role:$('cRole').value,company:$('cCompany').value}))}
+  $('letter').addEventListener('input',store);
+  ['cName','cRole','cCompany'].forEach(function(id){$(id).addEventListener('input',store)});
+
+  $('toneRow').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+    $('toneRow').querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');tone=b.getAttribute('data-t');
+  })});
+
+  function keywords(text){var k=['bilingual','Salesforce','CRM','conflict resolution','communication','problem-solving','detail oriented','multitask','fast-paced','customer success','account management'];return k.filter(function(x){return text.toLowerCase().indexOf(x.toLowerCase())>-1})}
+
+  $('genBtn').addEventListener('click',function(){
+    var jd=$('jd').value.trim();
+    if(!jd){$('jd').focus();$('jd').style.borderColor='var(--terra)';setTimeout(function(){$('jd').style.borderColor=''},900);return}
+    var name=$('cName').value||'Estimado equipo',role=$('cRole').value||'el puesto',company=$('cCompany').value||'su empresa';
+    var kws=keywords(jd);
+    var open={
+      natural:'Les escribo porque creo que puedo hacer exactamente lo que buscan en '+role+'.',
+      formal:'Me dirijo a ustedes para presentar mi candidatura al puesto de '+role+' en '+company+'.',
+      cercano:'Hola equipo: vi su oferta y pensé que encajamos bastante bien.'
+    }[tone];
+    var kwLine=kws.length?('He leído que valoran especialmente '+kws.slice(0,3).join(', ')+'. '):'';
+    var body=open+'\n\n'+kwLine+'Durante los últimos años he trabajado de cara al cliente, resolviendo problemas con calma y dejando las cosas bien explicadas. Sé lo que es llevar un caso de principio a fin y también lo que es pedir ayuda cuando hace falta. Hablo español e inglés con soltura, y me adapto rápido a las herramientas nuevas.\n\nLo que me interesa de '+company+' es que el texto de la oferta suena a equipo real, no a lista de requisitos. Me gustaría aportar esa misma claridad al trato con sus clientes.\n\nGracias por leer esta carta. Quedo a su disposición para hablar cuando lo consideren oportuno.\n\nUn saludo,\n'+name;
+    $('letter').value=body;store();
+    var sp=$('sparks');sp.innerHTML='✓ Detecté '+kws.length+' palabras clave del anuncio y las usé de forma natural: '+kws.slice(0,5).map(function(k){return '<b>'+k+'</b>'}).join(', ');sp.classList.add('show');
+    $('letter').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  $('printBtn').addEventListener('click',function(){window.print()});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brío — Tu experiencia no es el problema, es cómo la cuentas</title>
+<meta name="description" content="Brío lee la oferta de trabajo y reescribe tu CV para que pase el filtro ATS. En español y en inglés, con tus palabras de verdad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7F1E5;
+    --cream-deep:#EFE5D2;
+    --ink:#22291F;
+    --forest:#1F3B2D;
+    --forest-soft:#2E5442;
+    --terra:#C25A3C;
+    --terra-deep:#A84429;
+    --mustard:#E0A336;
+    --line:#D8CBB6;
+    --muted:#6D6A5C;
+    --white:#FDFAF3;
+    --serif:'Instrument Serif',Georgia,serif;
+    --sans:'DM Sans',system-ui,sans-serif;
+    --mono:'DM Mono',monospace;
+    --sp:8px;
+    --wrap:1180px;
+    --radius:3px;
+    --ease:cubic-bezier(.22,.68,0,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-wrap:pretty;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--mustard);color:var(--ink)}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--terra);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:currentColor;display:inline-block}
+  .section-label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    padding-bottom:22px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:56px;
+  }
+  .section-label b{color:var(--terra);font-weight:500;margin-right:14px}
+
+  /* ---- Announce ---- */
+  .announce{
+    background:var(--forest);
+    color:var(--cream);
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.02em;
+    padding:10px 20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+    text-align:center;
+  }
+  .announce .dot{width:6px;height:6px;border-radius:50%;background:var(--mustard);flex:none}
+  .announce a{border-bottom:1px solid var(--mustard);color:var(--mustard);padding-bottom:1px;transition:opacity .2s}
+  .announce a:hover{opacity:.7}
+
+  /* ---- Nav ---- */
+  header.nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(247,241,229,.94);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{max-width:var(--wrap);margin:0 auto;padding:0 32px;height:74px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:var(--serif);font-size:34px;line-height:1;letter-spacing:-.02em;color:var(--forest);display:inline-flex;align-items:center;gap:10px}
+  .logo img{width:31px;height:31px;flex:none}
+  .logo .i-accent{color:var(--terra)}
+  .logo .mark{font-family:var(--sans);font-size:10px;vertical-align:top;color:var(--terra);margin-left:2px}
+  .nav-links{display:flex;gap:34px;align-items:center;font-size:14px;font-weight:500}
+  .nav-links a{position:relative;color:var(--ink);transition:color .2s}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1px;background:var(--terra);transition:width .3s var(--ease)}
+  .nav-links a:hover{color:var(--terra)}
+  .nav-links a:hover::after{width:100%}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:var(--terra);color:var(--white);
+    font-size:14px;font-weight:600;
+    padding:13px 24px;border-radius:var(--radius);
+    transition:transform .25s var(--ease),background .25s,box-shadow .25s;
+    border:1px solid var(--terra);
+  }
+  .btn:hover{background:var(--terra-deep);transform:translateY(-2px);box-shadow:0 8px 18px rgba(168,68,41,.18)}
+  .btn:active{transform:translateY(0)}
+  .btn .arrow{transition:transform .25s var(--ease)}
+  .btn:hover .arrow{transform:translateX(4px)}
+  .btn-outline{background:transparent;color:var(--forest);border:1px solid var(--forest)}
+  .btn-outline:hover{background:var(--forest);color:var(--cream);box-shadow:none}
+  .btn-sm{padding:10px 18px;font-size:13px}
+  .menu-toggle{display:none;width:40px;height:40px;flex-direction:column;justify-content:center;gap:6px;align-items:center}
+  .menu-toggle span{width:22px;height:1.5px;background:var(--ink);transition:transform .3s,opacity .3s}
+
+  /* ---- Hero ---- */
+  .hero{padding:80px 0 96px;position:relative}
+  .hero::before{
+    content:"";position:absolute;top:0;right:0;width:46%;height:100%;
+    background:linear-gradient(180deg,var(--cream-deep) 0%,transparent 70%);
+    z-index:-1;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:clamp(52px,6.2vw,88px);
+    line-height:.98;
+    letter-spacing:-.025em;
+    margin:28px 0 26px;
+    color:var(--forest);
+  }
+  .hero h1 em{font-style:italic;color:var(--terra);display:block}
+  .hero-sub{font-size:19px;line-height:1.6;color:#3E4539;max-width:520px;margin-bottom:34px}
+  .hero-sub strong{font-weight:600;color:var(--forest)}
+  .hero-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+  .text-link{font-size:14px;font-weight:600;border-bottom:1px solid var(--forest);padding-bottom:3px;transition:color .2s,border-color .2s}
+  .text-link:hover{color:var(--terra);border-color:var(--terra)}
+  .hero-trust{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.01em}
+  .hero-trust span{color:var(--terra);margin:0 4px}
+  .hero-art{position:relative;padding:22px 0 22px 22px}
+  .hero-art .block{position:absolute;inset:0 0 46px 0;background:var(--terra);opacity:.1;z-index:-1;border-radius:var(--radius)}
+  .hero-art .frame{
+    position:relative;overflow:hidden;border-radius:var(--radius);
+    border:1px solid var(--terra);
+    background:var(--cream-deep);
+    aspect-ratio:4/3.25;
+  }
+  .hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 34%;transform:scale(1.045);transition:transform 1.2s var(--ease)}
+  .hero-art .frame:hover img{transform:scale(1.08)}
+  .hero-art .sticker{
+    position:absolute;bottom:-8px;left:-14px;
+    background:var(--mustard);color:var(--forest);
+    font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.02em;
+    padding:12px 16px;border-radius:2px;
+    transform:rotate(-2deg);
+    box-shadow:0 4px 0 rgba(31,59,45,.12);
+  }
+  .hero-art .figcaption{
+    margin-top:20px;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em;text-align:right;
+  }
+
+  /* ---- Ticker ---- */
+  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+  .ticker-track{display:flex;gap:48px;justify-content:center;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--forest)}
+  .ticker-track span{display:flex;align-items:center;gap:48px}
+  .ticker-track span::after{content:"✳";color:var(--terra);font-size:13px}
+
+  /* ---- Problem ---- */
+  .problem{padding:110px 0}
+  .problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+  .problem h2{font-family:var(--serif);font-weight:400;font-size:clamp(42px,5vw,66px);line-height:1.02;letter-spacing:-.02em;color:var(--forest)}
+  .problem h2 span{color:var(--terra);font-style:italic}
+  .problem-body p{font-size:18px;line-height:1.75;color:#3E4539;margin-bottom:22px}
+  .problem-body p:first-child{font-size:21px;color:var(--ink)}
+  .ats-note{
+    margin-top:34px;padding:22px 26px;background:var(--forest);color:var(--cream);border-radius:var(--radius);
+    font-family:var(--mono);font-size:12.5px;line-height:1.8;letter-spacing:.01em;
+  }
+  .ats-note b{color:var(--mustard);font-weight:500}
+
+  /* ---- Features ---- */
+  .features{padding:0 0 110px}
+  .feature-row{
+    display:grid;grid-template-columns:80px 1fr 1.15fr 40px;gap:28px;align-items:center;
+    padding:34px 16px 34px 0;border-top:1px solid var(--line);
+    transition:background .3s,padding-left .3s var(--ease);
+  }
+  .feature-row:last-child{border-bottom:1px solid var(--line)}
+  .feature-row:hover{background:var(--cream-deep);padding-left:16px}
+  .feature-num{font-family:var(--serif);font-size:38px;color:var(--terra);line-height:1}
+  .feature-row h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.8vw,36px);line-height:1.1;color:var(--forest)}
+  .feature-row p{font-size:16px;color:#4A5044;line-height:1.65}
+  .feature-arrow{font-size:24px;color:var(--terra);text-align:right;transition:transform .3s var(--ease)}
+  .feature-row:hover .feature-arrow{transform:translate(4px,-4px)}
+
+  /* ---- Showcase ---- */
+  .showcase{padding:110px 0;background:var(--forest);color:var(--cream)}
+  .showcase .section-label{border-color:rgba(247,241,229,.22);color:rgba(247,241,229,.6)}
+  .showcase-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+  .showcase-art{position:relative}
+  .showcase-art .art-frame{overflow:hidden;border-radius:var(--radius);border:1px solid var(--mustard);aspect-ratio:1/1;background:var(--forest-soft)}
+  .showcase-art img{width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.05);transition:transform 1s var(--ease)}
+  .showcase-art .art-frame:hover img{transform:scale(1.09)}
+  .showcase-art .caption{margin-top:18px;font-family:var(--mono);font-size:10.5px;color:rgba(247,241,229,.55);letter-spacing:.03em}
+  .score-mock{background:var(--white);color:var(--ink);border-radius:var(--radius);padding:30px 32px;box-shadow:0 24px 60px rgba(0,0,0,.22)}
+  .mock-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+  .mock-top .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .mock-top .job{font-size:15px;font-weight:600;margin-top:5px;color:var(--forest)}
+  .mock-top .badge{font-family:var(--mono);font-size:10px;background:var(--mustard);color:var(--forest);padding:5px 10px;border-radius:2px;letter-spacing:.04em;font-weight:500}
+  .score-main{display:flex;align-items:center;gap:26px;margin-bottom:26px}
+  .score-num{font-family:var(--serif);font-size:76px;line-height:.9;color:var(--terra);letter-spacing:-.03em}
+  .score-num small{font-size:26px;color:var(--muted)}
+  .score-desc{font-size:14px;line-height:1.55;color:#4A5044;max-width:210px}
+  .score-desc b{color:var(--forest)}
+  .bars{display:flex;flex-direction:column;gap:13px;margin-bottom:26px}
+  .bar-row{display:grid;grid-template-columns:88px 1fr 40px;gap:12px;align-items:center;font-size:12.5px}
+  .bar-row .lbl{color:var(--muted);font-family:var(--mono);font-size:11px}
+  .bar-track{height:6px;background:var(--cream-deep);border-radius:10px;overflow:hidden}
+  .bar-fill{height:100%;background:var(--forest);border-radius:10px;width:0;transition:width 1.1s var(--ease) .2s}
+  .bar-fill.warn{background:var(--mustard)}
+  .bar-fill.bad{background:var(--terra)}
+  .bar-row .val{font-family:var(--mono);font-size:11.5px;color:var(--forest);text-align:right}
+  .mock-diag{border-top:1px solid var(--line);padding-top:20px}
+  .mock-diag .dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);margin-bottom:14px}
+  .kw{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .kw span{font-size:11.5px;font-family:var(--mono);padding:5px 10px;border:1px dashed var(--terra);color:var(--terra-deep);border-radius:2px}
+  .rewrite{font-size:13px;line-height:1.6;background:var(--cream);padding:14px 16px;border-left:2px solid var(--mustard);border-radius:0 2px 2px 0}
+  .rewrite .old{color:var(--muted);text-decoration:line-through;display:block;margin-bottom:5px}
+  .rewrite .new{color:var(--forest);font-weight:600;display:block}
+
+  /* ---- Steps ---- */
+  .steps{padding:110px 0}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .step{padding:0 36px;border-left:1px solid var(--line);position:relative}
+  .step:first-child{padding-left:0;border-left:none}
+  .step .n{font-family:var(--serif);font-size:58px;color:var(--terra);line-height:1;display:block;margin-bottom:24px}
+  .step h3{font-family:var(--serif);font-size:30px;font-weight:400;line-height:1.12;color:var(--forest);margin-bottom:14px}
+  .step p{font-size:15px;color:#4A5044;line-height:1.65}
+  .step::after{content:"→";position:absolute;right:-11px;top:38px;color:var(--terra);font-size:18px}
+  .step:last-child::after{display:none}
+
+  /* ---- Pricing ---- */
+  .pricing{padding:0 0 110px}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .price-card{border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;background:var(--white);display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s}
+  .price-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(31,59,45,.08)}
+  .price-card.featured{background:var(--forest);color:var(--cream);border-color:var(--forest);position:relative}
+  .price-card.featured::before{content:"MÁS ELEGIDO";position:absolute;top:-11px;left:28px;background:var(--mustard);color:var(--forest);font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;padding:5px 12px;border-radius:2px;font-weight:500}
+  .price-name{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  .price-card.featured .price-name{color:rgba(247,241,229,.6)}
+  .price-amount{font-family:var(--serif);font-size:56px;line-height:1;color:var(--forest);letter-spacing:-.02em;margin-bottom:6px}
+  .price-card.featured .price-amount{color:var(--mustard)}
+  .price-amount small{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--muted)}
+  .price-card.featured .price-amount small{color:rgba(247,241,229,.6)}
+  .price-desc{font-size:14px;color:#4A5044;line-height:1.55;margin:16px 0 26px;min-height:44px}
+  .price-card.featured .price-desc{color:rgba(247,241,229,.75)}
+  .price-feat{list-style:none;margin-bottom:28px;flex:1}
+  .price-feat li{font-size:13.5px;padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;color:#3E4539}
+  .price-card.featured .price-feat li{border-color:rgba(247,241,229,.16);color:var(--cream)}
+  .price-feat li::before{content:"—";color:var(--terra);font-family:var(--mono)}
+  .price-card.featured .price-feat li::before{color:var(--mustard)}
+  .price-card .btn{width:100%}
+  .price-card.featured .btn{background:var(--mustard);color:var(--forest);border-color:var(--mustard)}
+  .price-card.featured .btn:hover{background:#efb34a}
+
+  /* ---- FAQ ---- */
+  .faq{padding:0 0 110px}
+  .faq-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:70px}
+  .faq-intro h2{font-family:var(--serif);font-size:clamp(38px,4vw,56px);font-weight:400;line-height:1.05;color:var(--forest)}
+  .faq-intro p{font-size:15px;color:var(--muted);margin-top:20px;line-height:1.7}
+  details{border-top:1px solid var(--line)}
+  details:last-child{border-bottom:1px solid var(--line)}
+  summary{
+    list-style:none;cursor:pointer;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;
+    font-size:17px;font-weight:600;color:var(--forest);transition:color .2s;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary:hover{color:var(--terra)}
+  summary .pm{font-family:var(--mono);font-size:22px;color:var(--terra);transition:transform .3s var(--ease);flex:none}
+  details[open] summary .pm{transform:rotate(45deg)}
+  details .ans{font-size:15px;line-height:1.75;color:#4A5044;padding:0 40px 24px 0;max-width:640px}
+
+  /* ---- Final CTA ---- */
+  .final{padding:100px 0;background:var(--terra);color:var(--cream);text-align:center;position:relative;overflow:hidden}
+  .final::before{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(247,241,229,.18);border-radius:50%;top:-260px;left:-140px}
+  .final::after{content:"";position:absolute;width:400px;height:400px;border:1px solid rgba(247,241,229,.18);border-radius:50%;bottom:-240px;right:-100px}
+  .final h2{font-family:var(--serif);font-size:clamp(42px,5.5vw,74px);font-weight:400;line-height:1.02;letter-spacing:-.02em;position:relative;margin-bottom:22px}
+  .final h2 em{font-style:italic;color:var(--mustard)}
+  .final p{font-size:18px;color:rgba(247,241,229,.85);max-width:560px;margin:0 auto 32px;position:relative}
+  .final .btn{background:var(--cream);color:var(--terra-deep);border-color:var(--cream);font-size:16px;padding:16px 32px;position:relative}
+  .final .btn:hover{background:var(--white);box-shadow:0 10px 24px rgba(0,0,0,.15)}
+  .final .fine{font-family:var(--mono);font-size:11px;color:rgba(247,241,229,.65);margin-top:18px;position:relative}
+
+  /* ---- Footer ---- */
+  footer{padding:64px 0 34px;background:var(--forest);color:var(--cream)}
+  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:46px;border-bottom:1px solid rgba(247,241,229,.16)}
+  .foot-brand .logo{color:var(--cream);font-size:38px}
+  .foot-brand p{font-size:14px;color:rgba(247,241,229,.6);max-width:280px;margin-top:14px;line-height:1.7}
+  .foot-cols{display:flex;gap:70px;flex-wrap:wrap}
+  .foot-col h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mustard);margin-bottom:16px;font-weight:500}
+  .foot-col a{display:block;font-size:14px;color:rgba(247,241,229,.72);padding:5px 0;transition:color .2s}
+  .foot-col a:hover{color:var(--cream)}
+  .foot-bottom{padding-top:26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;color:rgba(247,241,229,.45);letter-spacing:.02em}
+
+  /* ---- Reveal ---- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}
+  .reveal.d2{transition-delay:.16s}
+
+  /* ---- Tweaks ---- */
+  .tweaks-toggle{
+    position:fixed;bottom:22px;right:22px;z-index:200;
+    width:46px;height:46px;border-radius:50%;background:var(--forest);color:var(--mustard);
+    display:flex;align-items:center;justify-content:center;font-size:20px;
+    box-shadow:0 6px 20px rgba(0,0,0,.2);transition:transform .3s var(--ease);
+  }
+  .tweaks-toggle:hover{transform:rotate(45deg)}
+  .tweaks-panel{
+    position:fixed;bottom:80px;right:22px;z-index:201;width:250px;
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;box-shadow:0 14px 40px rgba(0,0,0,.14);
+    transform:translateY(12px);opacity:0;pointer-events:none;transition:all .3s var(--ease);
+  }
+  .tweaks-panel.open{transform:none;opacity:1;pointer-events:auto}
+  .tweaks-panel h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:16px}
+  .tweak-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .tweak-row:last-child{border:none}
+  .tweak-row button{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:5px 10px;border-radius:2px;transition:all .2s}
+  .tweak-row button.on{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+
+  /* ---- Responsive ---- */
+  @media(max-width:960px){
+    .nav-links{display:none;position:absolute;top:74px;left:0;right:0;background:var(--cream);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:12px 32px 22px;align-items:stretch}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:12px 0;border-bottom:1px solid var(--line)}
+    .menu-toggle{display:flex}
+    .nav .btn-sm{display:none}
+    .hero{padding:56px 0 70px}
+    .hero::before{width:100%;opacity:.5}
+    .hero-grid,.problem-grid,.showcase-grid,.faq-grid{grid-template-columns:1fr;gap:48px}
+    .hero-art .frame{aspect-ratio:4/3}
+    .problem{padding:80px 0}
+    .showcase{padding:80px 0}
+    .steps{padding:80px 0}
+    .steps-grid{grid-template-columns:1fr;gap:36px}
+    .step{padding:0 0 30px 26px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .step:first-child{padding-left:26px;border-left:1px solid var(--line)}
+    .step::after{display:none}
+    .feature-row{grid-template-columns:54px 1fr;gap:14px;padding:26px 0}
+    .feature-row p{grid-column:2}
+    .feature-arrow{display:none}
+    .feature-row:hover{padding-left:0;background:transparent}
+    .price-grid{grid-template-columns:1fr;gap:22px;max-width:440px;margin:0 auto}
+    .faq-grid{gap:34px}
+    .final{padding:76px 0}
+  }
+  @media(max-width:560px){
+    body{font-size:16px}
+    .wrap,.nav-inner{padding:0 20px}
+    .hero h1{font-size:clamp(44px,11vw,60px)}
+    .hero-sub{font-size:17px}
+    .hero-art{padding:14px 0 14px 14px}
+    .hero-art .sticker{font-size:9px;padding:9px 12px;left:-6px}
+    .hero-art .figcaption{display:none}
+    .ticker-track{gap:18px}
+    .ticker-track span{gap:18px}
+    .score-mock{padding:22px}
+    .score-num{font-size:60px}
+    .foot-cols{gap:34px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body id="top">
+
+<div class="announce">
+  <span class="dot"></span>
+  <span>Nuevo: compara tu CV con cualquier oferta en menos de un minuto.</span>
+  <a href="Brio-Check.html">Probar gratis →</a>
+</div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top"><img src="assets/brio-logo.svg" alt="Brío">br<span class="i-accent">í</span>o<span class="mark">®</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#problem">El problema</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#precios">Precios</a>
+      <a href="Brio-Recursos.html">Consejos</a>
+      <a href="#faq">Preguntas</a>
+      <a href="Brio-Dashboard.html">Mi espacio</a>
+    </nav>
+    <a class="btn btn-sm" href="Brio-Check.html">Analizar mi CV <span class="arrow">→</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <div class="eyebrow">Para quienes buscan trabajo en EE. UU.</div>
+      <h1>Tu experiencia no es el problema.<em>Es cómo la cuentas.</em></h1>
+      <p class="hero-sub">Brío lee el anuncio, encuentra lo que tu CV se deja fuera y te devuelve una versión que los sistemas ATS sí entienden. <strong>En español y en inglés, con tus palabras de verdad.</strong></p>
+      <div class="hero-cta">
+        <a class="btn" href="Brio-Check.html">Analizar mi CV gratis <span class="arrow">→</span></a>
+        <a class="text-link" href="#como-funciona">Ver cómo funciona</a>
+      </div>
+      <p class="hero-trust">Sin cuenta <span>·</span> Sin tarjeta <span>·</span> Tus datos se borran a los 7 días</p>
+    </div>
+    <div class="hero-art reveal d1">
+      <div class="block"></div>
+      <div class="frame">
+        <img src="assets/brio-hero.svg" alt="Ilustración original: una mujer escribe su currículum en casa">
+      </div>
+      <div class="sticker">El trabajo de buscar trabajo</div>
+      <div class="figcaption">Ilustración original para Brío</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="wrap ticker-track">
+    <span>Hecho para hispanohablantes</span>
+    <span>Español e inglés</span>
+    <span>Formato ATS</span>
+    <span>Tus datos, tuyos</span>
+  </div>
+</div>
+
+<section class="problem" id="problem">
+  <div class="wrap">
+    <div class="section-label reveal"><b>01</b> El problema</div>
+    <div class="problem-grid">
+      <h2 class="reveal">Te postulaste.<br>Nadie te <span>llamó.</span></h2>
+      <div class="problem-body reveal d1">
+        <p>Casi siempre no es falta de experiencia. Es que un software leyó tu CV antes que una persona, y no encontró las palabras que andaba buscando.</p>
+        <p>Los sistemas de seguimiento de candidatos —ATS, por sus siglas— filtran la mayoría de las solicitudes antes de que lleguen a un reclutador. Si tu CV dice «encargada de atención al cliente» y el anuncio pide «customer success specialist», para la máquina no es lo mismo. Aunque tú sí seas la persona indicada.</p>
+        <p>Y si lo escribiste en español para un puesto en inglés, la distancia se hace más grande. No es tu inglés. Es que nadie te explicó cómo se dice eso allá.</p>
+        <div class="ats-note">
+          <b>Brío hace eso.</b> Lee el anuncio, compara con tu experiencia y te dice exactamente qué falta —y cómo decirlo sin inventar nada.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="como-funciona">
+  <div class="wrap">
+    <div class="section-label reveal"><b>02</b> Qué hace Brío</div>
+    <div class="feature-row reveal">
+      <div class="feature-num">01</div>
+      <h3>Lee la oferta por ti</h3>
+      <p>Pegas el anuncio y Brío detecta qué habilidades y palabras se le escapan a tu CV. Sin adivinar, sin plantillas genéricas.</p>
+      <div class="feature-arrow">↗</div>
+    </div>
+    <div class="feature-row reveal">
+      <div class="feature-num">02</div>
+      <h3>Escribe como si fueras de aquí</h3>
+      <p>No es traducir palabra por palabra. Es sonar natural en inglés sin perder quién eres ni lo que hiciste.</p>
+      <div class="feature-arrow">↗</div>
+    </div>
+    <div class="feature-row reveal">
+      <div class="feature-num">03</div>
+      <h3>Una versión para cada puesto</h3>
+      <p>Guarda tu CV base y genera una copia distinta para cada solicitud. Vuelves cuando quieras, las veces que haga falta.</p>
+      <div class="feature-arrow">↗</div>
+    </div>
+  </div>
+</section>
+
+<section class="showcase" id="ejemplo">
+  <div class="wrap">
+    <div class="section-label reveal"><b>03</b> Así se ve</div>
+    <div class="showcase-grid">
+      <div class="showcase-art reveal">
+        <div class="art-frame">
+          <img src="assets/brio-desk.svg" alt="Ilustración original: escritorio con laptop y currículum marcado">
+        </div>
+        <div class="caption">Cada cambio tiene una razón. Nada de relleno.</div>
+      </div>
+      <div class="score-mock reveal d1">
+        <div class="mock-top">
+          <div>
+            <div class="t">Análisis de tu CV</div>
+            <div class="job">Customer Success Representative</div>
+          </div>
+          <div class="badge">ATS CHECK</div>
+        </div>
+        <div class="score-main">
+          <div class="score-num">78<small>/100</small></div>
+          <div class="score-desc">Vas bien <b>—</b> pero faltan tres palabras que el anuncio pide y tu CV no dice.</div>
+        </div>
+        <div class="bars">
+          <div class="bar-row">
+            <span class="lbl">Formato</span>
+            <div class="bar-track"><div class="bar-fill" data-w="92"></div></div>
+            <span class="val">92</span>
+          </div>
+          <div class="bar-row">
+            <span class="lbl">Estructura</span>
+            <div class="bar-track"><div class="bar-fill warn" data-w="81"></div></div>
+            <span class="val">81</span>
+          </div>
+          <div class="bar-row">
+            <span class="lbl">Contenido</span>
+            <div class="bar-track"><div class="bar-fill bad" data-w="68"></div></div>
+            <span class="val">68</span>
+          </div>
+        </div>
+        <div class="mock-diag">
+          <div class="dt">Le falta a tu CV</div>
+          <div class="kw"><span>bilingual</span><span>Salesforce</span><span>conflict resolution</span></div>
+          <div class="rewrite">
+            <span class="old">Encargada de atención al cliente.</span>
+            <span class="new">Resolví más de 40 casos diarios en inglés y español con un 96 % de satisfacción.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <div class="section-label reveal"><b>04</b> En tres pasos</div>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <span class="n">01</span>
+        <h3>Pega el anuncio</h3>
+        <p>Copia el link o el texto de la oferta. También sube tu CV si ya lo tienes.</p>
+      </div>
+      <div class="step reveal d1">
+        <span class="n">02</span>
+        <h3>Brío lo analiza</h3>
+        <p>En segundos ves qué coincide, qué falta y cómo decirlo con tus propias palabras.</p>
+      </div>
+      <div class="step reveal d2">
+        <span class="n">03</span>
+        <h3>Descarga y aplica</h3>
+        <p>Tu CV listo en PDF, más una carta escrita para ese puesto concreto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="precios">
+  <div class="wrap">
+    <div class="section-label reveal"><b>05</b> Precios</div>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <div class="price-name">Mensual</div>
+        <div class="price-amount">$9 <small>/mes</small></div>
+        <p class="price-desc">Para una búsqueda activa. Cancela cuando quieras.</p>
+        <ul class="price-feat">
+          <li>CV ilimitados</li>
+          <li>Análisis ATS por oferta</li>
+          <li>Cartas a medida</li>
+          <li>Exportar en PDF</li>
+        </ul>
+        <a class="btn btn-outline" href="Brio-Check.html">Empezar</a>
+      </div>
+      <div class="price-card featured reveal d1">
+        <div class="price-name">Anual</div>
+        <div class="price-amount">$49 <small>/año</small></div>
+        <p class="price-desc">Si vas en serio. Cuesta lo mismo que cuatro meses.</p>
+        <ul class="price-feat">
+          <li>Todo lo del plan mensual</li>
+          <li>Varias versiones por puesto</li>
+          <li>Prioridad en nuevas funciones</li>
+          <li>Ahorras 55 %</li>
+        </ul>
+        <a class="btn" href="Brio-Check.html">Elegir anual</a>
+      </div>
+      <div class="price-card reveal d2">
+        <div class="price-name">Pago único</div>
+        <div class="price-amount">$79</div>
+        <p class="price-desc">Lo tienes siempre. Para volver cuando lo necesites.</p>
+        <ul class="price-feat">
+          <li>Acceso de por vida</li>
+          <li>Sin renovaciones</li>
+          <li>Todas las funciones</li>
+          <li>Actualizaciones incluidas</li>
+        </ul>
+        <a class="btn btn-outline" href="Brio-Check.html">Pagar una vez</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tips-preview" id="consejos">
+  <style>
+    .tips-preview{background:var(--cream-deep);padding:78px 0 82px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .tips-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+    .tips-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.2vw,54px);line-height:1.03;letter-spacing:-.01em;margin-top:16px}
+    .tips-head h2 em{color:var(--terra);font-style:italic}
+    .tips-head .all{font-size:14px;font-weight:600;color:var(--forest);display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid var(--forest);padding-bottom:4px;transition:gap .25s var(--ease),color .2s}
+    .tips-head .all:hover{gap:14px;color:var(--terra);border-color:var(--terra)}
+    .tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .tip-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 24px;display:flex;flex-direction:column;transition:transform .25s var(--ease),box-shadow .25s}
+    .tip-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(34,41,31,.08)}
+    .tip-card .cat{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
+    .tip-card h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.14;margin:14px 0 10px;color:var(--forest)}
+    .tip-card p{font-size:14px;color:var(--muted);line-height:1.6;flex:1}
+    .tip-card .foot{margin-top:20px;padding-top:15px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+    .tip-card .foot .go{color:var(--terra);font-weight:500}
+    @media(max-width:900px){.tips-grid{grid-template-columns:1fr}}
+  </style>
+  <div class="wrap">
+    <div class="tips-head">
+      <div>
+        <div class="eyebrow">Antes de postularte</div>
+        <h2>Unos minutos de lectura, <em>una entrevista más.</em></h2>
+      </div>
+      <a class="all" href="Brio-Recursos.html">Ver todos los consejos <span>→</span></a>
+    </div>
+    <div class="tips-grid">
+      <a class="tip-card" href="Brio-Recursos.html#articulo/cv-ingles">
+        <span class="cat">CV</span>
+        <h3>Tu CV en inglés no es una traducción</h3>
+        <p>Por qué "responsable de atención al cliente" no funciona, y cómo escribir logros que se entienden en 10 segundos.</p>
+        <div class="foot"><span>6 min de lectura</span><span class="go">Leer →</span></div>
+      </a>
+      <a class="tip-card" href="Brio-Recursos.html#articulo/ats">
+        <span class="cat">ATS</span>
+        <h3>El ATS no te odia, solo no te entiende</h3>
+        <p>Qué revisa el filtro antes de que una persona vea tu CV, y cómo adaptar el texto sin inventar nada.</p>
+        <div class="foot"><span>5 min de lectura</span><span class="go">Leer →</span></div>
+      </a>
+      <a class="tip-card" href="Brio-Recursos.html#articulo/errores">
+        <span class="cat">Errores</span>
+        <h3>5 detalles que delatan un CV hispano</h3>
+        <p>La foto, los datos de más, las referencias: lo que es normal aquí y te descarta en Estados Unidos.</p>
+        <div class="foot"><span>6 min de lectura</span><span class="go">Leer →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-intro reveal">
+      <div class="eyebrow" style="margin-bottom:22px">Preguntas frecuentes</div>
+      <h2>Lo que probablemente estás pensando</h2>
+      <p>Si tienes otra duda, escríbenos. Respondemos en español.</p>
+    </div>
+    <div class="reveal d1">
+      <details open>
+        <summary>¿Brío inventa experiencia o habilidades? <span class="pm">+</span></summary>
+        <div class="ans">No. Brío solo reorganiza y reformula lo que tú le diste. Nunca añade un puesto, un título ni una cifra que no esté en tu historia. Si algo no cuadra, te lo señala para que lo corrijas.</div>
+      </details>
+      <details>
+        <summary>¿Necesito hablar inglés perfecto? <span class="pm">+</span></summary>
+        <div class="ans">No. Justamente para eso está. Le dices qué hiciste en español y Brío te lo devuelve en un inglés natural, del que se usa en entrevistas y en CV reales. Tú decides si lo aceptas o lo cambias.</div>
+      </details>
+      <details>
+        <summary>¿Qué es eso del ATS y por qué importa? <span class="pm">+</span></summary>
+        <div class="ans">Es el software que usan las empresas para ordenar las solicitudes antes de que las vea una persona. Lee texto, no intenciones. Por eso importan las palabras exactas y un formato sencillo: si no las encuentra, tu CV ni se abre.</div>
+      </details>
+      <details>
+        <summary>¿Qué pasa con mis datos personales? <span class="pm">+</span></summary>
+        <div class="ans">Se usan solo para generar tus documentos y se eliminan a los siete días. No se venden, no se usan para entrenar modelos y tú puedes borrarlos cuando quieras desde tu cuenta.</div>
+      </details>
+      <details>
+        <summary>¿Puedo cancelar cuando quiera? <span class="pm">+</span></summary>
+        <div class="ans">Sí, desde tu cuenta sin llamadas ni correos. Si cancelas, conservas el acceso hasta que termine el periodo ya pagado.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="check">
+  <div class="wrap">
+    <h2>Tu próxima oferta empieza con un CV que sí se <em>lee</em>.</h2>
+    <p>Sin cuenta, sin tarjeta y sin promesas raras. Pega tu CV, mira qué pasa y decides tú.</p>
+    <a class="btn" href="Brio-Check.html">Analizar mi CV gratis <span class="arrow">→</span></a>
+    <div class="fine">Tus archivos se eliminan 7 días después.</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="#top">br<span class="i-accent">í</span>o<span class="mark">®</span></a>
+        <p>Una herramienta para contar bien lo que ya hiciste. Hecha para hispanohablantes que buscan trabajo en Estados Unidos.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Producto</h4>
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#precios">Precios</a>
+          <a href="#ejemplo">Ejemplo</a>
+        </div>
+        <div class="foot-col">
+          <h4>Recursos</h4>
+          <a href="#faq">Preguntas</a>
+          <a href="#problem">Sobre el ATS</a>
+          <a href="#top">Plantillas</a>
+        </div>
+        <div class="foot-col">
+          <h4>Legal</h4>
+          <a href="#top">Privacidad</a>
+          <a href="#top">Términos</a>
+          <a href="#top">Contacto</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Brío. Hecho con cariño y sin relleno.</span>
+      <span>Español first · English, cuando lo necesites</span>
+    </div>
+  </div>
+</footer>
+
+<button class="tweaks-toggle" id="tweaksToggle" aria-label="Ajustes de vista">✳</button>
+<div class="tweaks-panel" id="tweaksPanel">
+  <h5>Vista</h5>
+  <div class="tweak-row"><span>Movimiento</span><button id="tMotion" class="on">Sí</button></div>
+  <div class="tweak-row"><span>Texto grande</span><button id="tText">No</button></div>
+  <div class="tweak-row"><span>Modo noche</span><button id="tNight">No</button></div>
+</div>
+
+<script>
+(function(){
+  var menuToggle=document.getElementById('menuToggle');
+  var navLinks=document.getElementById('navLinks');
+  menuToggle.addEventListener('click',function(){
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){navLinks.classList.remove('open')});
+  });
+
+  var reveals=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+      })
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(function(r){io.observe(r)});
+  }else{
+    reveals.forEach(function(r){r.classList.add('in')});
+  }
+
+  var bars=document.querySelectorAll('.bar-fill');
+  if('IntersectionObserver' in window){
+    var bio=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          bars.forEach(function(b){b.style.width=b.getAttribute('data-w')+'%'});
+          bio.disconnect();
+        }
+      })
+    },{threshold:.4});
+    bio.observe(document.querySelector('.score-mock'));
+  }else{
+    bars.forEach(function(b){b.style.width=b.getAttribute('data-w')+'%'});
+  }
+
+  var tt=document.getElementById('tweaksToggle');
+  var tp=document.getElementById('tweaksPanel');
+  tt.addEventListener('click',function(){tp.classList.toggle('open')});
+
+  var tMotion=document.getElementById('tMotion');
+  tMotion.addEventListener('click',function(){
+    var off=document.body.classList.toggle('no-motion');
+    tMotion.classList.toggle('on',!off);
+    tMotion.textContent=off?'No':'Sí';
+    var s=document.createElement('style');
+    s.id='motionOverride';
+    if(off){s.textContent='*,*::before,*::after{transition:none!important;animation:none!important}.reveal{opacity:1!important;transform:none!important}'}
+    document.getElementById('motionOverride')?.remove();
+    if(off)document.head.appendChild(s);
+  });
+
+  var tText=document.getElementById('tText');
+  tText.addEventListener('click',function(){
+    var on=document.body.classList.toggle('big-text');
+    tText.classList.toggle('on',on);
+    tText.textContent=on?'Sí':'No';
+    var s=document.createElement('style');s.id='textOverride';
+    if(on){s.textContent='body{font-size:19px}.hero-sub{font-size:21px}.feature-row p,.problem-body p{font-size:18px}'}
+    document.getElementById('textOverride')?.remove();
+    if(on)document.head.appendChild(s);
+  });
+
+  var tNight=document.getElementById('tNight');
+  tNight.addEventListener('click',function(){
+    var on=document.body.classList.toggle('night');
+    tNight.classList.toggle('on',on);
+    tNight.textContent=on?'Sí':'No';
+    var s=document.createElement('style');s.id='nightOverride';
+    if(on){s.textContent=[
+      'body{background:#18221C;color:#EFE5D2}',
+      'header.nav{background:rgba(24,34,28,.94);border-color:#3A4A3E}',
+      '.hero::before{background:linear-gradient(180deg,#1F2E24 0%,transparent 70%)}',
+      '.section-label,.ticker,.price-card,.faq summary,.feature-row{border-color:#3A4A3E}',
+      '.hero h1,.problem h2,.feature-row h3,.step h3,.price-amount,.faq-intro h2,.score-num,.mock-top .job{color:#EFE5D2}',
+      '.hero-sub,.problem-body p,.feature-row p,.step p,.price-desc,.price-feat li,.ans{color:#C7CFC2}',
+      '.price-card:not(.featured),.score-mock,.tweaks-panel{background:#223129;color:#EFE5D2;border-color:#3A4A3E}',
+      '.hero-trust,.section-label,.ticker-track,.price-name,.bar-row .lbl,.foot-bottom,.caption{color:#9BA79A}',
+      '.ats-note{background:#2E5442}',
+      '.logo{color:#EFE5D2}'
+    ].join('')}
+    document.getElementById('nightOverride')?.remove();
+    if(on)document.head.appendChild(s);
+  });
+})();
+</script>
+</body>
+</html>

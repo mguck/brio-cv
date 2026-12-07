@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi espacio — Brío</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7F1E5; --cream-deep:#EFE5D2; --ink:#22291F;
+    --forest:#1F3B2D; --forest-soft:#2E5442; --terra:#C25A3C; --terra-deep:#A84429;
+    --mustard:#E0A336; --line:#D8CBB6; --muted:#6D6A5C; --white:#FDFAF3;
+    --serif:'Instrument Serif',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif; --mono:'DM Mono',monospace;
+    --radius:3px; --ease:cubic-bezier(.22,.68,0,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(247,241,229,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1300px;margin:0 auto;padding:0 30px;height:66px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand img{width:34px;height:34px}
+  .brand .word{font-family:var(--serif);font-size:29px;line-height:1;color:var(--forest);letter-spacing:-.02em}
+  .brand .word i{color:var(--terra);font-style:normal}
+  .nav-links{display:flex;gap:28px;font-size:13.5px;font-weight:500;color:var(--muted)}
+  .nav-links a.on{color:var(--forest);font-weight:600}
+  .nav-links a:hover{color:var(--terra)}
+  .avatar{width:36px;height:36px;border-radius:50%;background:var(--forest);color:var(--mustard);display:grid;place-items:center;font-family:var(--mono);font-size:12px}
+
+  .page{max-width:1300px;margin:0 auto;padding:44px 30px 80px}
+  .welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:38px;flex-wrap:wrap}
+  .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--terra);display:flex;align-items:center;gap:11px;margin-bottom:12px}
+  .eyebrow::before{content:"";width:20px;height:1px;background:currentColor}
+  .welcome h1{font-family:var(--serif);font-size:clamp(40px,5vw,62px);font-weight:400;line-height:1.03;color:var(--forest)}
+  .welcome h1 em{font-style:italic;color:var(--terra)}
+  .welcome p{font-size:15px;color:var(--muted);margin-top:10px}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;padding:12px 20px;border-radius:var(--radius);transition:transform .2s var(--ease),background .2s}
+  .btn-red{background:var(--terra);color:var(--white)}
+  .btn-red:hover{background:var(--terra-deep);transform:translateY(-2px)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:34px}
+  .stat{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;position:relative;overflow:hidden}
+  .stat::before{content:"";position:absolute;top:0;left:0;width:3px;height:100%;background:var(--terra)}
+  .stat:nth-child(2)::before{background:var(--mustard)}
+  .stat:nth-child(3)::before{background:var(--forest-soft)}
+  .stat:nth-child(4)::before{background:var(--terra-deep)}
+  .stat .n{font-family:var(--serif);font-size:46px;line-height:1;color:var(--forest)}
+  .stat .l{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:8px}
+  .stat .sub{font-size:12px;color:var(--forest-soft);margin-top:5px}
+
+  .cols{display:grid;grid-template-columns:1.4fr .9fr;gap:24px;align-items:start}
+  .panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
+  .panel-head{padding:19px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+  .panel-head h2{font-family:var(--serif);font-size:25px;font-weight:400;color:var(--forest)}
+  .panel-head a{font-family:var(--mono);font-size:10.5px;color:var(--terra-deep);border-bottom:1px solid var(--terra)}
+  .panel-body{padding:8px 24px 20px}
+
+  .cv-row{display:flex;align-items:center;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}
+  .cv-row:last-child{border:none}
+  .cv-icon{width:44px;height:54px;background:var(--cream);border:1px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:22px;color:var(--terra)}
+  .cv-info{flex:1;min-width:0}
+  .cv-info b{font-size:15px;color:var(--forest);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cv-info span{font-family:var(--mono);font-size:10px;color:var(--muted)}
+  .cv-actions{display:flex;gap:8px}
+  .mini{font-family:var(--mono);font-size:10px;padding:7px 11px;border:1px solid var(--line);border-radius:2px;color:var(--forest);transition:all .2s}
+  .mini:hover{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+
+  .track-item{padding:15px 0;border-bottom:1px solid var(--line)}
+  .track-item:last-child{border:none}
+  .track-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .track-top b{font-size:13.5px;color:var(--forest)}
+  .pill{font-family:var(--mono);font-size:9px;padding:3px 8px;border-radius:12px;white-space:nowrap}
+  .pill.sent{background:rgba(224,163,54,.2);color:#8a6414}
+  .pill.interview{background:rgba(46,84,66,.15);color:var(--forest-soft)}
+  .pill.wait{background:rgba(194,90,60,.13);color:var(--terra-deep)}
+  .track-meta{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:4px}
+
+  .quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px 24px}
+  .qcard{border:1px solid var(--line);border-radius:2px;padding:18px;transition:all .25s var(--ease);background:var(--white)}
+  .qcard:hover{border-color:var(--terra);transform:translateY(-3px);box-shadow:0 8px 20px rgba(31,59,45,.07)}
+  .qcard .ic{font-family:var(--serif);font-size:32px;color:var(--terra);line-height:1}
+  .qcard h3{font-family:var(--serif);font-size:21px;font-weight:400;color:var(--forest);margin:10px 0 5px}
+  .qcard p{font-size:12px;color:var(--muted);line-height:1.5}
+
+  .upgrade{margin-top:24px;background:var(--forest);color:var(--cream);border-radius:var(--radius);padding:28px 30px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .upgrade h3{font-family:var(--serif);font-size:29px;font-weight:400;margin-bottom:6px}
+  .upgrade h3 em{font-style:italic;color:var(--mustard)}
+  .upgrade p{font-size:13.5px;color:rgba(247,241,229,.7)}
+  .upgrade .btn{background:var(--mustard);color:var(--forest)}
+
+  @media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}
+  @media(max-width:600px){.page{padding:28px 16px 60px}.nav-links{display:none}.stats{grid-template-columns:1fr 1fr;gap:10px}.stat .n{font-size:36px}.quick{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="Brio-Landing.html"><img src="assets/brio-logo.svg" alt=""><span class="word">br<span class="i">í</span>o</span></a>
+    <nav class="nav-links">
+      <a href="Brio-Dashboard.html" class="on">Mi espacio</a>
+      <a href="Brio-Editor.html">Mi CV</a>
+      <a href="Brio-CoverLetter.html">Carta</a>
+      <a href="Brio-Templates.html">Plantillas</a>
+    </nav>
+    <div class="avatar">MG</div>
+  </div>
+</header>
+
+<div class="page">
+  <div class="welcome">
+    <div>
+      <div class="eyebrow">Tu espacio de trabajo</div>
+      <h1>Hola, María.<br><em>¿Seguimos?</em></h1>
+      <p>Tu CV base está listo. Cada oferta nueva es una versión nueva — no empiezas de cero.</p>
+    </div>
+    <a class="btn btn-red" href="Brio-Editor.html">+ Nueva versión de CV</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n" id="sCv">1</div><div class="l">Versiones de CV</div><div class="sub">1 base, lista para adaptar</div></div>
+    <div class="stat"><div class="n" id="sScore">78</div><div class="l">Última puntuación ATS</div><div class="sub">De tu análisis anterior</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">Cartas escritas</div><div class="sub">Una por puesto</div></div>
+    <div class="stat"><div class="n">1</div><div class="l">Entrevista</div><div class="sub">En proceso</div></div>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <div class="panel-head"><h2>Mis CV</h2><a href="Brio-Editor.html">Nuevo →</a></div>
+      <div class="panel-body" id="cvList">
+        <div class="cv-row">
+          <div class="cv-icon">CV</div>
+          <div class="cv-info"><b id="cvName">Mi CV — Customer Success</b><span id="cvMeta">Editado hoy · Español</span></div>
+          <div class="cv-actions">
+            <a class="mini" href="Brio-Editor.html">Editar</a>
+            <a class="mini" href="Brio-Check.html">Analizar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>Mis postulaciones</h2><a href="#">Ver todas →</a></div>
+      <div class="panel-body">
+        <div class="track-item"><div class="track-top"><b>Northstar Systems</b><span class="pill interview">Entrevista</span></div><div class="track-meta">Customer Success · 3 dic 2026</div></div>
+        <div class="track-item"><div class="track-top"><b>Bridge Point LLC</b><span class="pill sent">Enviada</span></div><div class="track-meta">Support Specialist · 1 dic 2026</div></div>
+        <div class="track-item"><div class="track-top"><b>Latino Tech Hub</b><span class="pill wait">Sin respuesta</span></div><div class="track-meta">Bilingual Rep · 24 nov 2026</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:24px">
+    <div class="panel-head"><h2>Accesos rápidos</h2></div>
+    <div class="quick">
+      <a class="qcard" href="Brio-Check.html"><div class="ic">◎</div><h3>Analizar mi CV</h3><p>Compáralo con una oferta y ve qué le falta.</p></a>
+      <a class="qcard" href="Brio-CoverLetter.html"><div class="ic">✎</div><h3>Escribir una carta</h3><p>Una versión distinta para cada puesto.</p></a>
+      <a class="qcard" href="Brio-Templates.html"><div class="ic">▤</div><h3>Cambiar de plantilla</h3><p>Tres diseños, todos ATS-friendly.</p></a>
+      <a class="qcard" href="Brio-Landing.html"><div class="ic">✳</div><h3>Cómo funciona Brío</h3><p>Vuelve a las preguntas frecuentes.</p></a>
+    </div>
+  </div>
+
+  <div class="upgrade">
+    <div><h3>Estás en el plan <em>gratis</em>.</h3><p>Pasa a la versión completa para guardar todas las versiones y cartas que quieras.</p></div>
+    <a class="btn" href="Brio-Landing.html#precios">Ver planes →</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  try{
+    var cv=JSON.parse(localStorage.getItem('brio_cv_v1')||'null');
+    if(cv){
+      document.getElementById('cvName').textContent=cv.title||'Mi CV';
+      var n=(cv.experience||[]).length;
+      document.getElementById('cvMeta').textContent='Editado hoy · '+(n?'+'+n+' experiencias':'Español');
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

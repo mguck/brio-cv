@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Brío 标志">
+  <rect width="120" height="120" rx="24" fill="#1F3B2D"/>
+  <!-- speech mark / brío spark -->
+  <path d="M30 34 h34 q22 0 22 20 q0 12 -9 17 q13 4 13 18 q0 21 -25 21 H30 z" fill="#F7F1E5"/>
+  <!-- inner cut forming the b counter -->
+  <rect x="45" y="47" width="24" height="17" rx="2" fill="#1F3B2D"/>
+  <!-- accent dot = the í -->
+  <circle cx="98" cy="24" r="9" fill="#C25A3C"/>
+  <!-- small underline stroke -->
+  <rect x="30" y="100" width="30" height="4" rx="2" fill="#E0A336"/>
+</svg>
